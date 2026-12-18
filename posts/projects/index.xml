@@ -13,7 +13,7 @@
  &lt;img src="https://bohnmaker.github.io/images/citrus_robot/02-hood-and-blade.jpg" alt="套果-旋切末端正面：锥形罩口、内部刀片与果实输送软管"&gt;
  &lt;figcaption&gt;自研的「套果—旋切」末端：锥形罩口把果子罩住，刀片沿果柄旋切，果实经软管落入收集箱&lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;p&gt;动作看起来只有几秒，背后却要把相机、3D 定位、IK、套果、旋切、退刀整条链路串起来。第一次在真机上看到橘子完整地从罩口里滚进软管时，我确定这个方向是对的。&lt;/p&gt;
+&lt;p&gt;动作看起来只有几秒，背后却要把相机、3D 定位、IK、套果、旋切、退刀整条链路串起来。我认为剪切和收纳可以同时进行才是最优雅的采摘方案，而且无论是什么形式，木质果梗的采摘都离不开切断果梗的动作。&lt;/p&gt;
 &lt;figure&gt;
  &lt;img src="https://bohnmaker.github.io/images/citrus_robot/01-arm-and-camera.jpg" alt="六轴机械臂、深度相机与透明波纹输送软管特写"&gt;
  &lt;figcaption&gt;六轴机械臂、相机与果实输送软管&lt;/figcaption&gt;
@@ -25,7 +25,6 @@
 &lt;blockquote&gt;
 &lt;p&gt;最难的从来不是「识别一个橘子」，而是让一个会抖、会热、会断电、会卡死的物理系统，在 60 秒内可重复地完成一次采摘。&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;这是我写在项目笔记里的一句话，也基本概括了这半年在折腾什么。&lt;/p&gt;
 &lt;h2 id="现在的进度"&gt;现在的进度&lt;/h2&gt;
 &lt;p&gt;目前真机上已经跑通「相机 → 3D 定位 → IK → 套果 → 旋切 → 退刀」的单次采摘闭环，手眼标定能把罩口和果心对到厘米级。但整机自主作业（找果、底盘停靠、连续采摘、异常处理）还在继续推进：先让一次动作可重复，再让一串动作可靠，最后才谈自主。项目暂未公开，等基础稳定后，我会把更多过程和踩过的坑整理出来。&lt;/p&gt;
 &lt;h2 id="另一条线灵犀-x2-的二次开发"&gt;另一条线：灵犀 X2 的二次开发&lt;/h2&gt;
