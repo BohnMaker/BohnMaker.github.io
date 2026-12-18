@@ -688,7 +688,7 @@ A. abcd      B. abcd 1234      C.1234      D. 输出乱码或错误
 1、实现new/delete表达式中只能生成栈对象的代码和只能生成堆对象的代码。
 
 对象只能在堆不能在栈，那么需要构造函数可用，new/delete操作符函数可用，析构函数私有，不可用
-[objonheap.cc](/TestCode/cppDay6/objonheap.cc)
+[objonheap.cc](/TestCode/cppTest/cppDay6/objonheap.cc)
 ```c++
 #include <iostream>
 
@@ -726,7 +726,7 @@ int main(int argc, char *argv[]) {
 ```
 
 对象在栈上，那么需要构造函数可用，但是new/delete至少一个不可用。
-[objonstack](/TestCode/cppDay6/objonstack.cc)
+[objonstack](/TestCode/cppTest/cppDay6/objonstack.cc)
 ```c++
 #include <iostream>
 
@@ -771,7 +771,7 @@ int main(int argc, char *argv[]) {
 输入：某篇文章的绝对路径
 输出：词典（词典中的内容为每一行都是一个“单词 词频”）
 
-[dictionary.cc](/TestCode/cppDay6/dictionary.cc)
+[dictionary.cc](/TestCode/cppTest/cppDay6/dictionary.cc)
 
 词典的存储格式如下
 

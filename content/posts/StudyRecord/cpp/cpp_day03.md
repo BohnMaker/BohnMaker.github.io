@@ -1113,7 +1113,7 @@ Foo b(); 从语法形式上完全匹配 "返回值类型 函数名(参数列表)
 
 三、改错题。
 例题1：分析找出以下程序中的错误，说明错误原因，给出修改方案使之能正确运行。
-[testError1.cc](/TestCode/cppDay3/testError1.cc)
+[testError1.cc](/TestCode/cppTest/cppDay3/testError1.cc)
 
 ```C++
 #include <iostream>
@@ -1142,7 +1142,7 @@ int main()
 
 例题2：分析以下程序的错误原因，给出修改方案使之能正确运行。
 
-[testError2.cc](/TestCode/cppDay3/testError2.cc)
+[testError2.cc](/TestCode/cppTest/cppDay3/testError2.cc)
 ```C++
 #include <iostream>
 
@@ -1182,13 +1182,13 @@ int main()
 
 四、编程题。
 1、定义一个学生类，其中有3个数据成员：学号、姓名、年龄，以及若干成员函数。同时编写main函数使用这个类，实现对学生数据的赋值和输出。
-[Exercise1.cc](/TestCode/cppDay3/Exercise1.cc)
+[Exercise1.cc](/TestCode/cppTest/cppDay3/Exercise1.cc)
 
 2、编写一个程序计算两个给定的长方形的周长和面积。
-[Exercise2.cc](/TestCode/cppDay3/Exercise2.cc)
+[Exercise2.cc](/TestCode/cppTest/cppDay3/Exercise2.cc)
 
 3、编写一个类，实现简单的栈。栈中有以下操作：
-[Exercise3.cc](/TestCode/cppDay3/Exercise3.cc)
+[Exercise3.cc](/TestCode/cppTest/cppDay3/Exercise3.cc)
 
 		   > 元素入栈     void push(int);
 		   > 元素出栈     void pop();
@@ -1202,7 +1202,7 @@ int main()
 
 
 4、编写一个类，实现简单的队列。队列中有以下操作：
-[Exercise4.cc](/TestCode/cppDay3/Exercise4.cc)
+[Exercise4.cc](/TestCode/cppTest/cppDay3/Exercise4.cc)
 
        > 元素入队             void push(int);
        > 元素出队             void pop();

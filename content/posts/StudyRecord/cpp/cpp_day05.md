@@ -17,12 +17,12 @@ tags: ["c/c++", "技术学习"]
 
     > 
     > 反面提醒：它本质是"换皮的全局变量"，难测试、隐藏依赖。现代工程常用依赖注入替代，但单例仍有大量适用场景。
-    > > 关于依赖注入，需要到学习了继承、多态之后，回头来讨论。[testdi.cc](/TestCode/cppDay5/testdi.cc)
+    > > 关于依赖注入，需要到学习了继承、多态之后，回头来讨论。[testdi.cc](/TestCode/cppTest/cppDay5/testdi.cc)
 
 - 单例模式的核心思想是什么？
     - 单例 = 私有构造函数（外部无法 `new`）+ 一个静态入口（`getInstance`）保证全局只有一份实例。你的直觉"同一个实例"方向对，但实现手段不是"构造函数返回"，而是"封装 + 静态持有"。
 
-- 单例的写法  [MeyerSingleton.cc](/TestCode/cppDay5/MeyerSingleton.cc)：
+- 单例的写法  [MeyerSingleton.cc](/TestCode/cppTest/cppDay5/MeyerSingleton.cc)：
     ```c++
     #include <string>
 

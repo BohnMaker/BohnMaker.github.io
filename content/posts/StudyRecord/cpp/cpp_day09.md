@@ -777,7 +777,7 @@ int main() {
 1、实现Line类的PIMPL模式 	
 [Pimpl.h](/TestCode/cppTest/cppDay9/Pimpl.h)
 [PimplDesign.cc](/TestCode/cppTest/cppDay9/PimplDesign.cc)
-[testPimpl.cc](/TestCode/cppTest/cppDay9/testPimpl.cc)
+[testPipml.cc](/TestCode/cppTest/cppDay9/testPipml.cc)
 2、实现单例模式的自动释放（4种方式）
 [RecycleSingleton_1.cc](/TestCode/cppTest/cppDay9/RecycleSingleton_1.cc)
 [RecycleSingleton_2.cc](/TestCode/cppTest/cppDay9/RecycleSingleton_2.cc)

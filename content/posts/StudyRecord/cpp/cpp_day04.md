@@ -6,7 +6,7 @@ categories: ["编程语言"]
 tags: ["c/c++", "技术学习"]
 ---
 ## 赋值操作符函数的正确写法
-[Computer.cc](/TestCode/cppDay4/Computer.cc)
+[Computer.cc](/TestCode/cppTest/cppDay4/Computer.cc)
 
 ```c++
 // Computer.h
@@ -107,7 +107,7 @@ Computer::~Computer() {
 ```
 
 ## 赋值操作符函数三问
-[Point2.cc](/TestCode/cppDay4/Point2.cc)
+[Point2.cc](/TestCode/cppTest/cppDay4/Point2.cc)
 ```c++
 // 赋值操作符函数实际写法
 Point &operator=(const Point &rhs)
@@ -728,7 +728,7 @@ int main(int argc, char **argv)
 三、编程题。
 1、实现一个自定义的String类，保证main函数对正确执行
 
-实现代码：[TestSting.cc](/TestCode/cppDay4/TestSting.cc)
+实现代码：[testString.cc](/TestCode/cppTest/cppDay4/testString.cc)
 
 ```C++
 class String
