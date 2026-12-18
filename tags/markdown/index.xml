@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Markdown on BohnMaker</title><link>https://BohnChen.github.io/tags/markdown/</link><description>Recent content in Markdown on BohnMaker</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Thu, 13 Aug 2026 15:10:44 +0800</lastBuildDate><atom:link href="https://BohnChen.github.io/tags/markdown/index.xml" rel="self" type="application/rss+xml"/><item><title>Markdown 语法示例</title><link>https://BohnChen.github.io/posts/markdownsyntax/markdown-syntax-demo/</link><pubDate>Thu, 13 Aug 2026 15:10:44 +0800</pubDate><guid>https://BohnChen.github.io/posts/markdownsyntax/markdown-syntax-demo/</guid><description>&lt;p&gt;这篇文章演示了本站支持的各种 Markdown 语法，本地 &lt;code&gt;hugo server&lt;/code&gt; 预览可看实际效果。&lt;/p&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Markdown on BohnMaker</title><link>https://bohnmaker.github.io/tags/markdown/</link><description>Recent content in Markdown on BohnMaker</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Thu, 13 Aug 2026 15:10:44 +0800</lastBuildDate><atom:link href="https://bohnmaker.github.io/tags/markdown/index.xml" rel="self" type="application/rss+xml"/><item><title>Markdown 语法示例</title><link>https://bohnmaker.github.io/posts/markdownsyntax/markdown-syntax-demo/</link><pubDate>Thu, 13 Aug 2026 15:10:44 +0800</pubDate><guid>https://bohnmaker.github.io/posts/markdownsyntax/markdown-syntax-demo/</guid><description>&lt;p&gt;这篇文章演示了本站支持的各种 Markdown 语法，本地 &lt;code&gt;hugo server&lt;/code&gt; 预览可看实际效果。&lt;/p&gt;
 &lt;h2 id="标题"&gt;标题&lt;/h2&gt;
 &lt;h1 id="一级标题"&gt;一级标题&lt;/h1&gt;
 &lt;h2 id="二级标题"&gt;二级标题&lt;/h2&gt;
@@ -81,8 +81,8 @@
 	&lt;/tbody&gt;
 &lt;/table&gt;
 &lt;h2 id="链接与图片"&gt;链接与图片&lt;/h2&gt;
-&lt;p&gt;&lt;a href="https://bohnchen.github.io/"&gt;这是一个链接&lt;/a&gt;&lt;/p&gt;
-&lt;img src="https://BohnChen.github.io/images/cppstudy/1_LiLi_CPP_Overlook.png" alt="图片描述"&gt;&lt;h2 id="上标与下标"&gt;上标与下标&lt;/h2&gt;
+&lt;p&gt;&lt;a href="https://bohnmaker.github.io/"&gt;这是一个链接&lt;/a&gt;&lt;/p&gt;
+&lt;img src="https://bohnmaker.github.io/images/cppstudy/1_LiLi_CPP_Overlook.png" alt="图片描述"&gt;&lt;h2 id="上标与下标"&gt;上标与下标&lt;/h2&gt;
 &lt;p&gt;圆的面积公式：A = πr&lt;sup&gt;2&lt;/sup&gt;&lt;/p&gt;
 &lt;p&gt;水的化学式：H&lt;sub&gt;2&lt;/sub&gt;O&lt;/p&gt;
 &lt;h2 id="脚注"&gt;脚注&lt;/h2&gt;

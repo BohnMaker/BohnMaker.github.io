@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>编程语言 on BohnMaker</title><link>https://BohnChen.github.io/categories/%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80/</link><description>Recent content in 编程语言 on BohnMaker</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Sun, 04 Oct 2026 10:01:24 +0800</lastBuildDate><atom:link href="https://BohnChen.github.io/categories/%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80/index.xml" rel="self" type="application/rss+xml"/><item><title>C++的资源管理</title><link>https://BohnChen.github.io/posts/studyrecord/cpp/cpp_day16/</link><pubDate>Sun, 04 Oct 2026 10:01:24 +0800</pubDate><guid>https://BohnChen.github.io/posts/studyrecord/cpp/cpp_day16/</guid><description>&lt;p&gt;c++ 的 RAII(Resource Acquisition Is Initialization) 技术，资源获取即初始化，是一种利用栈对象生命周期管理程序的资源的技术，被管理的资源包括内存、文件句柄、锁等。
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>编程语言 on BohnMaker</title><link>https://bohnmaker.github.io/categories/%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80/</link><description>Recent content in 编程语言 on BohnMaker</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Sun, 04 Oct 2026 10:01:24 +0800</lastBuildDate><atom:link href="https://bohnmaker.github.io/categories/%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80/index.xml" rel="self" type="application/rss+xml"/><item><title>C++的资源管理</title><link>https://bohnmaker.github.io/posts/studyrecord/cpp/cpp_day16/</link><pubDate>Sun, 04 Oct 2026 10:01:24 +0800</pubDate><guid>https://bohnmaker.github.io/posts/studyrecord/cpp/cpp_day16/</guid><description>&lt;p&gt;c++ 的 RAII(Resource Acquisition Is Initialization) 技术，资源获取即初始化，是一种利用栈对象生命周期管理程序的资源的技术，被管理的资源包括内存、文件句柄、锁等。
 使用RAII 时，一般在资源获得的同时构造对象，在对象生存期间，资源一直保持有效；对象析构时，资源被释放。&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;关键：要保证资源的释放顺序与获取顺序严格相反&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;RAII 的本质是用栈对象的生命周期来管理资源，因为栈对象在离开作用域时，会自动调用析构函数&lt;/p&gt;
@@ -8,7 +8,7 @@
 &lt;li&gt;析构时释放资源&lt;/li&gt;
 &lt;li&gt;一般不允许复制或赋值（对象语义）-值语义&lt;/li&gt;
 &lt;li&gt;提供若干访问资源的方法&lt;/li&gt;
-&lt;/ul&gt;</description></item><item><title>多态的内存布局和疑难点分析</title><link>https://BohnChen.github.io/posts/studyrecord/cpp/cpp_day14/</link><pubDate>Mon, 21 Sep 2026 21:56:07 +0800</pubDate><guid>https://BohnChen.github.io/posts/studyrecord/cpp/cpp_day14/</guid><description>&lt;p&gt;在上一篇文章中，我们已经讲清楚了多态存在的意义是可以降低代码的耦合性，用同样的代码调用函数，执行不同的函数体、多态的使用方式需要有基类中有virtual函数，派生类继承基类，派生类重写基类虚函数，基类指针或者引用指向派生类和基类指针或引用调用虚函数这五个条件和多态的内存原理是每个对象维护一个虚函数指针，该指针指向一张虚函数表，表中存着所有虚函数的函数指针，通过找到对应的指针执行 rodata 中存着的不同的虚函数，所有的对象，共享同一张虚表；如果派生类没有重写基类的虚函数，那么派生类虚表中的该函数指针，指向基类虚函数。&lt;/p&gt;
+&lt;/ul&gt;</description></item><item><title>多态的内存布局和疑难点分析</title><link>https://bohnmaker.github.io/posts/studyrecord/cpp/cpp_day14/</link><pubDate>Mon, 21 Sep 2026 21:56:07 +0800</pubDate><guid>https://bohnmaker.github.io/posts/studyrecord/cpp/cpp_day14/</guid><description>&lt;p&gt;在上一篇文章中，我们已经讲清楚了多态存在的意义是可以降低代码的耦合性，用同样的代码调用函数，执行不同的函数体、多态的使用方式需要有基类中有virtual函数，派生类继承基类，派生类重写基类虚函数，基类指针或者引用指向派生类和基类指针或引用调用虚函数这五个条件和多态的内存原理是每个对象维护一个虚函数指针，该指针指向一张虚函数表，表中存着所有虚函数的函数指针，通过找到对应的指针执行 rodata 中存着的不同的虚函数，所有的对象，共享同一张虚表；如果派生类没有重写基类的虚函数，那么派生类虚表中的该函数指针，指向基类虚函数。&lt;/p&gt;
 &lt;p&gt;今天我们就多态与继承中出现的经典疑难点展开深度剖析，依次攻克：&lt;/p&gt;
 &lt;ol&gt;
 &lt;li&gt;&lt;strong&gt;带虚函数的多基派生与 this 指针调整机制（Thunk）&lt;/strong&gt;&lt;/li&gt;
@@ -76,7 +76,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| BaseA 的 vptr (8B) | ---&amp;gt; 指向 Derived 的主虚表 (Primary Vtable)
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;+-----------------------------+ &amp;lt;--- Derived 对象起始 (Derived*、BaseA* 指向这里)
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;低地址
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;strong&gt;关键点&lt;/strong&gt;：&lt;/p&gt;</description></item><item><title>移动语义、移动构造、移动赋值、左值右值、move函数、右值引用</title><link>https://BohnChen.github.io/posts/studyrecord/cpp/cpp_day15/</link><pubDate>Thu, 17 Sep 2026 19:04:16 +0800</pubDate><guid>https://BohnChen.github.io/posts/studyrecord/cpp/cpp_day15/</guid><description>&lt;h2 id="移动语义"&gt;移动语义&lt;/h2&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;strong&gt;关键点&lt;/strong&gt;：&lt;/p&gt;</description></item><item><title>移动语义、移动构造、移动赋值、左值右值、move函数、右值引用</title><link>https://bohnmaker.github.io/posts/studyrecord/cpp/cpp_day15/</link><pubDate>Thu, 17 Sep 2026 19:04:16 +0800</pubDate><guid>https://bohnmaker.github.io/posts/studyrecord/cpp/cpp_day15/</guid><description>&lt;h2 id="移动语义"&gt;移动语义&lt;/h2&gt;
 &lt;p&gt;为什么要有移动语义？ 移动语义实际上是为了解决&lt;strong&gt;不必要的深拷贝性能损耗&lt;/strong&gt;和&lt;strong&gt;独占资源的所有权转移困难&lt;/strong&gt;这两个核心痛点创造的。
 在 c++98/03 中，对象的复制只有一种机制——拷贝构造和拷贝赋值，对于拥有堆内存或其他外部资源的对象，如（std::vector,std::string），在发生拷贝时，它的底层机制实现过程就是：&lt;em&gt;&lt;strong&gt;分配新内存-&amp;gt;逐元素复制-&amp;gt;销毁原对象并释放原内存&lt;/strong&gt;&lt;/em&gt;。
 举例来讲：&lt;/p&gt;
@@ -121,7 +121,7 @@
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-c++" data-lang="c++"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="k"&gt;this&lt;/span&gt;&lt;span class="o"&gt;-&amp;gt;&lt;/span&gt;&lt;span class="n"&gt;start&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;other&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;start&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="k"&gt;this&lt;/span&gt;&lt;span class="o"&gt;-&amp;gt;&lt;/span&gt;&lt;span class="n"&gt;finish&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;other&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;finish&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="k"&gt;this&lt;/span&gt;&lt;span class="o"&gt;-&amp;gt;&lt;/span&gt;&lt;span class="n"&gt;end_of_storage&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;other&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;end_of_storage&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;这一步只拷贝了 3 个指针（24 个字节），无论 vector 里有 1 个元素还是 100 万个元素，耗时完全一样（几纳秒）。&lt;/p&gt;</description></item><item><title>多态</title><link>https://BohnChen.github.io/posts/studyrecord/cpp/cpp_day13/</link><pubDate>Tue, 15 Sep 2026 19:54:20 +0800</pubDate><guid>https://BohnChen.github.io/posts/studyrecord/cpp/cpp_day13/</guid><description>&lt;h2 id="多态"&gt;多态&lt;/h2&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;这一步只拷贝了 3 个指针（24 个字节），无论 vector 里有 1 个元素还是 100 万个元素，耗时完全一样（几纳秒）。&lt;/p&gt;</description></item><item><title>多态</title><link>https://bohnmaker.github.io/posts/studyrecord/cpp/cpp_day13/</link><pubDate>Tue, 15 Sep 2026 19:54:20 +0800</pubDate><guid>https://bohnmaker.github.io/posts/studyrecord/cpp/cpp_day13/</guid><description>&lt;h2 id="多态"&gt;多态&lt;/h2&gt;
 &lt;p&gt;前面我们已经初步介绍了多态存在的意义是为了降低代码的耦合性，多态的使用方式是在基类中声明虚函数或者纯虚函数，派生类继承有虚函数的基类，定义基类对象指针或引用指向派生类，使用指针或者引用调用重写的虚函数。今天我们深入到多态的实现机制中，从多态的实现原理出发，认识一下多态实现过程中产生的概念，熟悉一下多态的用法&lt;/p&gt;
 &lt;h2 id="虚函数"&gt;虚函数&lt;/h2&gt;
 &lt;p&gt;从前面我们知道，用&lt;code&gt;virtual&lt;/code&gt;关键字修饰的函数是虚函数，比如下方的&lt;code&gt;display()&lt;/code&gt;就是一个虚函数，一旦基类中写了&lt;code&gt;virtual&lt;/code&gt;关键字，派生类中即使不写&lt;code&gt;virtual&lt;/code&gt;关键字，也是虚函数。我们推荐写上&lt;code&gt;override&lt;/code&gt;关键字，是因为这样可以让编译器帮你检查是否有错误。&lt;/p&gt;
@@ -213,7 +213,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="k"&gt;return&lt;/span&gt; &lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="p"&gt;}&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;blockquote&gt;
-&lt;p&gt;&lt;strong&gt;思考：为什么在类内写 &lt;code&gt;AbstractBase a(1);&lt;/code&gt; 和在 main 函数中写 &lt;code&gt;AbstractBase a(1);&lt;/code&gt; 报错完全不同？&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>set和 map，多态以及虚函数的特点</title><link>https://BohnChen.github.io/posts/studyrecord/cpp/cpp_day12/</link><pubDate>Tue, 08 Sep 2026 10:31:49 +0800</pubDate><guid>https://BohnChen.github.io/posts/studyrecord/cpp/cpp_day12/</guid><description>&lt;h2 id="set-和-map"&gt;set 和 map&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;思考：为什么在类内写 &lt;code&gt;AbstractBase a(1);&lt;/code&gt; 和在 main 函数中写 &lt;code&gt;AbstractBase a(1);&lt;/code&gt; 报错完全不同？&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>set和 map，多态以及虚函数的特点</title><link>https://bohnmaker.github.io/posts/studyrecord/cpp/cpp_day12/</link><pubDate>Tue, 08 Sep 2026 10:31:49 +0800</pubDate><guid>https://bohnmaker.github.io/posts/studyrecord/cpp/cpp_day12/</guid><description>&lt;h2 id="set-和-map"&gt;set 和 map&lt;/h2&gt;
 &lt;p&gt;&lt;code&gt;set&lt;/code&gt; 与 &lt;code&gt;map&lt;/code&gt; 都是&lt;strong&gt;有序关联式容器（ordered associative container）&lt;/strong&gt;，这一讲里反复提到的&amp;quot;有序、去重、log 查找&amp;quot;全都来自它们的底层结构。先把结论放最前面：&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;&lt;strong&gt;&lt;code&gt;set&lt;/code&gt; 与 &lt;code&gt;map&lt;/code&gt; 的底层都是&amp;quot;红黑树（Red-Black Tree）&amp;quot;&lt;/strong&gt;，一棵自平衡的二叉搜索树。&lt;code&gt;set&lt;/code&gt; 的节点只存一个元素本身；&lt;code&gt;map&lt;/code&gt; 的节点存一对 &lt;code&gt;pair&amp;lt;const Key, Value&amp;gt;&lt;/code&gt;（&lt;code&gt;Key&lt;/code&gt; 带 &lt;code&gt;const&lt;/code&gt;，即&amp;quot;键不可修改&amp;quot;）。两者都&lt;strong&gt;按 key 从小到大&lt;/strong&gt;排列，key 唯一。&lt;/p&gt;
@@ -253,7 +253,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;// 插入后要做的&amp;#34;染色 + 旋转&amp;#34;重平衡：
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="n"&gt;_LIBCPP_HIDE_FROM_ABI&lt;/span&gt; &lt;span class="kt"&gt;void&lt;/span&gt; &lt;span class="nf"&gt;__tree_balance_after_insert&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;_NodePtr&lt;/span&gt; &lt;span class="n"&gt;__root&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;_NodePtr&lt;/span&gt; &lt;span class="n"&gt;__x&lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;观察点：&lt;/p&gt;</description></item><item><title>继承的构造与析构顺序、基类与派生类对象的转化、多基继承与菱形继承、派生类对象间的复制</title><link>https://BohnChen.github.io/posts/studyrecord/cpp/cpp_day11/</link><pubDate>Mon, 07 Sep 2026 10:09:13 +0800</pubDate><guid>https://BohnChen.github.io/posts/studyrecord/cpp/cpp_day11/</guid><description>&lt;h2 id="继承的构造函数"&gt;继承的构造函数&lt;/h2&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;观察点：&lt;/p&gt;</description></item><item><title>继承的构造与析构顺序、基类与派生类对象的转化、多基继承与菱形继承、派生类对象间的复制</title><link>https://bohnmaker.github.io/posts/studyrecord/cpp/cpp_day11/</link><pubDate>Mon, 07 Sep 2026 10:09:13 +0800</pubDate><guid>https://bohnmaker.github.io/posts/studyrecord/cpp/cpp_day11/</guid><description>&lt;h2 id="继承的构造函数"&gt;继承的构造函数&lt;/h2&gt;
 &lt;h3 id="构造函数不能被继承只能被调用"&gt;构造函数不能被继承，只能被“调用”&lt;/h3&gt;
 &lt;p&gt;先厘清一个关键概念：&lt;strong&gt;基类的构造函数并不会“继承”到派生类里&lt;/strong&gt;。派生类里新增的数据成员，由派生类自己的构造函数负责初始化；而派生类对象中那一块“基类子对象”（回忆上一讲：派生类对象天然包含一份完整的基类数据），则&lt;strong&gt;必须由基类的构造函数来初始化&lt;/strong&gt;。&lt;/p&gt;
 &lt;p&gt;于是就有了这一讲的结论：&lt;/p&gt;
@@ -348,7 +348,7 @@ _x = 10
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="k"&gt;return&lt;/span&gt; &lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="p"&gt;}&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;blockquote&gt;
-&lt;p&gt;说明：&lt;code&gt;using Base::Base&lt;/code&gt; 只“搬运”构造方式，派生类自己新增的成员仍然按缺省规则处理，一般用于“派生类暂不需要新增初始化逻辑”的轻量场景，正常的多基继承课程中了解即可。&lt;/p&gt;</description></item><item><title>继承、rss文件处理</title><link>https://BohnChen.github.io/posts/studyrecord/cpp/cpp_day10/</link><pubDate>Wed, 02 Sep 2026 15:26:02 +0800</pubDate><guid>https://BohnChen.github.io/posts/studyrecord/cpp/cpp_day10/</guid><description>&lt;h2 id="继承"&gt;继承&lt;/h2&gt;
+&lt;p&gt;说明：&lt;code&gt;using Base::Base&lt;/code&gt; 只“搬运”构造方式，派生类自己新增的成员仍然按缺省规则处理，一般用于“派生类暂不需要新增初始化逻辑”的轻量场景，正常的多基继承课程中了解即可。&lt;/p&gt;</description></item><item><title>继承、rss文件处理</title><link>https://bohnmaker.github.io/posts/studyrecord/cpp/cpp_day10/</link><pubDate>Wed, 02 Sep 2026 15:26:02 +0800</pubDate><guid>https://bohnmaker.github.io/posts/studyrecord/cpp/cpp_day10/</guid><description>&lt;h2 id="继承"&gt;继承&lt;/h2&gt;
 &lt;h3 id="为什么要有继承"&gt;为什么要有继承&lt;/h3&gt;
 &lt;p&gt;继承是面向对象编程的三大特性之一（封装、继承、多态），它解决的是类与类之间的&lt;strong&gt;代码复用&lt;/strong&gt;与&lt;strong&gt;层次关系建模&lt;/strong&gt;两大问题。&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;复用的需求（问题场景）&lt;/strong&gt;：现在要设计 Student、Teacher 两个类，它们都有姓名、年龄等属性和对应的打印方法。没有继承时，公共成员在每个类里都要&amp;quot;抄&amp;quot;一遍：&lt;/p&gt;
@@ -438,7 +438,7 @@ _x = 10
 	&lt;/tbody&gt;
 &lt;/table&gt;
 &lt;blockquote&gt;
-&lt;p&gt;&lt;code&gt;protected&lt;/code&gt; 是&amp;quot;为继承而生&amp;quot;的权限：相比 &lt;code&gt;private&lt;/code&gt; 它多放行了一类人——允许派生类直接访问，但对外部对象依然封闭。&lt;/p&gt;</description></item><item><title>类型转换函数、作用域、Pimpl设计模式、单例的自动释放、string 的底层原理</title><link>https://BohnChen.github.io/posts/studyrecord/cpp/cpp_day09/</link><pubDate>Thu, 27 Aug 2026 15:25:15 +0800</pubDate><guid>https://BohnChen.github.io/posts/studyrecord/cpp/cpp_day09/</guid><description>&lt;h2 id="类型转换"&gt;类型转换&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;protected&lt;/code&gt; 是&amp;quot;为继承而生&amp;quot;的权限：相比 &lt;code&gt;private&lt;/code&gt; 它多放行了一类人——允许派生类直接访问，但对外部对象依然封闭。&lt;/p&gt;</description></item><item><title>类型转换函数、作用域、Pimpl设计模式、单例的自动释放、string 的底层原理</title><link>https://bohnmaker.github.io/posts/studyrecord/cpp/cpp_day09/</link><pubDate>Thu, 27 Aug 2026 15:25:15 +0800</pubDate><guid>https://bohnmaker.github.io/posts/studyrecord/cpp/cpp_day09/</guid><description>&lt;h2 id="类型转换"&gt;类型转换&lt;/h2&gt;
 &lt;h3 id="类型转换函数"&gt;类型转换函数&lt;/h3&gt;
 &lt;p&gt;&lt;strong&gt;产生原因&lt;/strong&gt;：内置类型之间（int、double、bool……）编译器已经内置了转换规则，可以直接隐式转换；但&lt;strong&gt;自定义类&lt;/strong&gt;对其他类型的转换，编译器一无所知。为了让自定义类用起来像内置类型一样自然，C++ 提供了&lt;strong&gt;类型转换函数&lt;/strong&gt;（转换运算符），允许用户自己定义&amp;quot;类 → 其他类型&amp;quot;的转换规则。它是运算符重载家族的一员——把&amp;quot;类型转换&amp;quot;当成一种运算符来重载。&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;语法与规则&lt;/strong&gt;：&lt;/p&gt;
@@ -509,7 +509,7 @@ _x = 10
 &lt;li&gt;&lt;strong&gt;自定义数值类型与内置类型互转&lt;/strong&gt;：复数、分数、大数等，让它们能直接参与内置类型的运算和比较；&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;需要把对象&amp;quot;值&amp;quot;交给内置类型的场合&lt;/strong&gt;：&lt;code&gt;char c = s[0];&lt;/code&gt;、&lt;code&gt;if (ptr)&lt;/code&gt;、&lt;code&gt;obj + 1&lt;/code&gt; 等。&lt;/li&gt;
 &lt;/ol&gt;
-&lt;p&gt;其中第 1 点的 &lt;code&gt;operator char()&lt;/code&gt; 核心代码：&lt;/p&gt;</description></item><item><title>运算符重载、友元</title><link>https://BohnChen.github.io/posts/studyrecord/cpp/cpp_day08/</link><pubDate>Sun, 23 Aug 2026 21:17:55 +0800</pubDate><guid>https://BohnChen.github.io/posts/studyrecord/cpp/cpp_day08/</guid><description>&lt;h2 id="运算符重载"&gt;运算符重载&lt;/h2&gt;
+&lt;p&gt;其中第 1 点的 &lt;code&gt;operator char()&lt;/code&gt; 核心代码：&lt;/p&gt;</description></item><item><title>运算符重载、友元</title><link>https://bohnmaker.github.io/posts/studyrecord/cpp/cpp_day08/</link><pubDate>Sun, 23 Aug 2026 21:17:55 +0800</pubDate><guid>https://bohnmaker.github.io/posts/studyrecord/cpp/cpp_day08/</guid><description>&lt;h2 id="运算符重载"&gt;运算符重载&lt;/h2&gt;
 &lt;h3 id="为什么要运算符重载"&gt;为什么要运算符重载&lt;/h3&gt;
 &lt;p&gt;由于现有的运算符含义只针对内置类型有效，要对自己定义的对象进行操作，就必须要有运算符重载。&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-c++" data-lang="c++"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="k"&gt;class&lt;/span&gt; &lt;span class="nc"&gt;MyClass&lt;/span&gt; &lt;span class="p"&gt;{};&lt;/span&gt;
@@ -591,7 +591,7 @@ _x = 10
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="k"&gt;return&lt;/span&gt; &lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="p"&gt;}&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id="友元函数重载"&gt;友元函数重载&lt;/h3&gt;
-&lt;p&gt;友元函数可以直接访问私有成员。所以，通过友元函数，上面的代码就可以写成：&lt;/p&gt;</description></item><item><title>log4cpp</title><link>https://BohnChen.github.io/posts/studyrecord/cpp/cpp_day07/</link><pubDate>Sun, 23 Aug 2026 13:05:49 +0800</pubDate><guid>https://BohnChen.github.io/posts/studyrecord/cpp/cpp_day07/</guid><description>&lt;p&gt;这个仓库中，包含了&lt;code&gt;cpp&lt;/code&gt;可能用到的各种库，我们今天要用到的是&lt;code&gt;log4cpp&lt;/code&gt;。&lt;/p&gt;
+&lt;p&gt;友元函数可以直接访问私有成员。所以，通过友元函数，上面的代码就可以写成：&lt;/p&gt;</description></item><item><title>log4cpp</title><link>https://bohnmaker.github.io/posts/studyrecord/cpp/cpp_day07/</link><pubDate>Sun, 23 Aug 2026 13:05:49 +0800</pubDate><guid>https://bohnmaker.github.io/posts/studyrecord/cpp/cpp_day07/</guid><description>&lt;p&gt;这个仓库中，包含了&lt;code&gt;cpp&lt;/code&gt;可能用到的各种库，我们今天要用到的是&lt;code&gt;log4cpp&lt;/code&gt;。&lt;/p&gt;
 &lt;p&gt;&lt;a href="https://github.com/jobbole/awesome-cpp-cn"&gt;awesome-cpp 中文开源项目&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;&lt;a href="https://github.com/fffaraz/awesome-cpp"&gt;awesome-cpp 原版开源项目&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;如果你要详细了解，可以到&lt;a href="https://log4cpp.sourceforge.net/"&gt;log4cpp 官网&lt;/a&gt;查看详情。&lt;/p&gt;
@@ -678,7 +678,7 @@ Appender 用 Layout 格式化（决定长什么样）
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="n"&gt;root&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;error&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s"&gt;&amp;#34;出错了&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="k"&gt;return&lt;/span&gt; &lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="p"&gt;}&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;输出：&lt;/p&gt;</description></item><item><title>new/delete表达式、输入输出流、标准IO、缓冲区、隐式转换、文件操作、vector的扩容机制</title><link>https://BohnChen.github.io/posts/studyrecord/cpp/cpp_day06/</link><pubDate>Tue, 18 Aug 2026 19:57:15 +0800</pubDate><guid>https://BohnChen.github.io/posts/studyrecord/cpp/cpp_day06/</guid><description>&lt;h2 id="newdelete"&gt;new/delete&lt;/h2&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;输出：&lt;/p&gt;</description></item><item><title>new/delete表达式、输入输出流、标准IO、缓冲区、隐式转换、文件操作、vector的扩容机制</title><link>https://bohnmaker.github.io/posts/studyrecord/cpp/cpp_day06/</link><pubDate>Tue, 18 Aug 2026 19:57:15 +0800</pubDate><guid>https://bohnmaker.github.io/posts/studyrecord/cpp/cpp_day06/</guid><description>&lt;h2 id="newdelete"&gt;new/delete&lt;/h2&gt;
 &lt;h3 id="newdelete-表达式-vs-operator-newdelete-函数"&gt;new/delete 表达式 VS operator new/delete 函数&lt;/h3&gt;
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-c++" data-lang="c++"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="n"&gt;Foo&lt;/span&gt;&lt;span class="o"&gt;*&lt;/span&gt; &lt;span class="n"&gt;p&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="k"&gt;new&lt;/span&gt; &lt;span class="n"&gt;Foo&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt; &lt;span class="c1"&gt;// 这是 &amp;#34;new 表达式&amp;#34;，由编译器完成两步
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;// 步骤1: 调用 operator new 分配原始内存（这一步才可被重载/私有化）
@@ -736,7 +736,7 @@ Appender 用 Layout 格式化（决定长什么样）
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="kt"&gt;int&lt;/span&gt;&lt;span class="o"&gt;*&lt;/span&gt; &lt;span class="n"&gt;a&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="k"&gt;new&lt;/span&gt; &lt;span class="kt"&gt;int&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt; &lt;span class="c1"&gt;// global new
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="n"&gt;Foo&lt;/span&gt;&lt;span class="o"&gt;*&lt;/span&gt; &lt;span class="n"&gt;b&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="k"&gt;new&lt;/span&gt; &lt;span class="n"&gt;Foo&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt; &lt;span class="c1"&gt;// 若 Foo 没定义自己的，也走 global new
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;blockquote&gt;
-&lt;p&gt;规则是：优先找类内的，找不到再找全局的。&lt;/p&gt;</description></item><item><title>单例模式、内存对齐</title><link>https://BohnChen.github.io/posts/studyrecord/cpp/cpp_day05/</link><pubDate>Thu, 13 Aug 2026 19:53:41 +0800</pubDate><guid>https://BohnChen.github.io/posts/studyrecord/cpp/cpp_day05/</guid><description>&lt;h1 id="单例模式内存对齐"&gt;单例模式、内存对齐&lt;/h1&gt;
+&lt;p&gt;规则是：优先找类内的，找不到再找全局的。&lt;/p&gt;</description></item><item><title>单例模式、内存对齐</title><link>https://bohnmaker.github.io/posts/studyrecord/cpp/cpp_day05/</link><pubDate>Thu, 13 Aug 2026 19:53:41 +0800</pubDate><guid>https://bohnmaker.github.io/posts/studyrecord/cpp/cpp_day05/</guid><description>&lt;h1 id="单例模式内存对齐"&gt;单例模式、内存对齐&lt;/h1&gt;
 &lt;h2 id="单例模式"&gt;单例模式&lt;/h2&gt;
 &lt;ul&gt;
 &lt;li&gt;
@@ -750,7 +750,7 @@ Appender 用 Layout 格式化（决定长什么样）
 &lt;blockquote&gt;
 &lt;p&gt;反面提醒：它本质是&amp;quot;换皮的全局变量&amp;quot;，难测试、隐藏依赖。现代工程常用依赖注入替代，但单例仍有大量适用场景。&lt;/p&gt;
 &lt;blockquote&gt;
-&lt;p&gt;关于依赖注入，需要到学习了继承、多态之后，回头来讨论。&lt;a href="https://BohnChen.github.io/TestCode/cppTest/cppDay5/testdi.cc"&gt;testdi.cc&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;关于依赖注入，需要到学习了继承、多态之后，回头来讨论。&lt;a href="https://bohnmaker.github.io/TestCode/cppTest/cppDay5/testdi.cc"&gt;testdi.cc&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;/blockquote&gt;
 &lt;/li&gt;
@@ -761,7 +761,7 @@ Appender 用 Layout 格式化（决定长什么样）
 &lt;/ul&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;单例的写法 &lt;a href="https://BohnChen.github.io/TestCode/cppTest/cppDay5/MeyerSingleton.cc"&gt;MeyerSingleton.cc&lt;/a&gt;：&lt;/p&gt;
+&lt;p&gt;单例的写法 &lt;a href="https://bohnmaker.github.io/TestCode/cppTest/cppDay5/MeyerSingleton.cc"&gt;MeyerSingleton.cc&lt;/a&gt;：&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-c++" data-lang="c++"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="cp"&gt;#include&lt;/span&gt; &lt;span class="cpf"&gt;&amp;lt;string&amp;gt;&lt;/span&gt;&lt;span class="cp"&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="k"&gt;class&lt;/span&gt; &lt;span class="nc"&gt;Logger&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
@@ -961,7 +961,7 @@ Appender 用 Layout 格式化（决定长什么样）
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c"&gt;}
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="cp"&gt;#endif
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id="2其他实现"&gt;2、其他实现。&lt;/h3&gt;
-&lt;p&gt;上课的时候，单例模式的代码中，对象是放在堆上的，大家可以看看除了堆还有哪些地方可以存放这个唯一的对象，可以写出这样的代码？(提示：可以看看全局的、静态的、栈上的。)&lt;/p&gt;</description></item><item><title>头文件卫士在防什么？</title><link>https://BohnChen.github.io/posts/weeklysummary/headerdefender/</link><pubDate>Thu, 13 Aug 2026 19:53:40 +0800</pubDate><guid>https://BohnChen.github.io/posts/weeklysummary/headerdefender/</guid><description>&lt;h2 id="头文件卫士在防什么"&gt;头文件卫士在防什么?&lt;/h2&gt;
+&lt;p&gt;上课的时候，单例模式的代码中，对象是放在堆上的，大家可以看看除了堆还有哪些地方可以存放这个唯一的对象，可以写出这样的代码？(提示：可以看看全局的、静态的、栈上的。)&lt;/p&gt;</description></item><item><title>头文件卫士在防什么？</title><link>https://bohnmaker.github.io/posts/weeklysummary/headerdefender/</link><pubDate>Thu, 13 Aug 2026 19:53:40 +0800</pubDate><guid>https://bohnmaker.github.io/posts/weeklysummary/headerdefender/</guid><description>&lt;h2 id="头文件卫士在防什么"&gt;头文件卫士在防什么?&lt;/h2&gt;
 &lt;p&gt;前面我们讲到，全局变量（静态数据成员）的初始化要放在 &lt;code&gt;.cc&lt;/code&gt; 实现文件中，避免重定义。那问题来了：&lt;strong&gt;头文件卫士不是已经能防止重复包含了吗？为什么多个 &lt;code&gt;.cc&lt;/code&gt; 文件 include 同一个 &lt;code&gt;.h&lt;/code&gt; 还是会出问题？&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;要回答清楚，得先搞清楚三个概念：TU、ODR，以及 &lt;code&gt;inline&lt;/code&gt; / &lt;code&gt;extern&lt;/code&gt; 是如何分工的。&lt;/p&gt;
 &lt;h3 id="什么是-tu"&gt;什么是 TU&lt;/h3&gt;
@@ -1034,8 +1034,8 @@ Appender 用 Layout 格式化（决定长什么样）
 			&lt;/tr&gt;
 	&lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;真正和头文件有关的是&lt;strong&gt;链接期&lt;/strong&gt;：头文件里如果写了&lt;strong&gt;定义&lt;/strong&gt;（而非声明），每个 include 它的 &lt;code&gt;.o&lt;/code&gt; 里就各有一份定义，链接时冲突。&lt;/p&gt;</description></item><item><title>赋值操作符函数、特殊类对象处理</title><link>https://BohnChen.github.io/posts/studyrecord/cpp/cpp_day04/</link><pubDate>Wed, 12 Aug 2026 22:23:52 +0800</pubDate><guid>https://BohnChen.github.io/posts/studyrecord/cpp/cpp_day04/</guid><description>&lt;h2 id="赋值操作符函数的正确写法"&gt;赋值操作符函数的正确写法&lt;/h2&gt;
-&lt;p&gt;&lt;a href="https://BohnChen.github.io/TestCode/cppTest/cppDay4/Computer.cc"&gt;Computer.cc&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;真正和头文件有关的是&lt;strong&gt;链接期&lt;/strong&gt;：头文件里如果写了&lt;strong&gt;定义&lt;/strong&gt;（而非声明），每个 include 它的 &lt;code&gt;.o&lt;/code&gt; 里就各有一份定义，链接时冲突。&lt;/p&gt;</description></item><item><title>赋值操作符函数、特殊类对象处理</title><link>https://bohnmaker.github.io/posts/studyrecord/cpp/cpp_day04/</link><pubDate>Wed, 12 Aug 2026 22:23:52 +0800</pubDate><guid>https://bohnmaker.github.io/posts/studyrecord/cpp/cpp_day04/</guid><description>&lt;h2 id="赋值操作符函数的正确写法"&gt;赋值操作符函数的正确写法&lt;/h2&gt;
+&lt;p&gt;&lt;a href="https://bohnmaker.github.io/TestCode/cppTest/cppDay4/Computer.cc"&gt;Computer.cc&lt;/a&gt;&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-c++" data-lang="c++"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;// Computer.h
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="cp"&gt;#ifndef __COMPUTER_H__
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="cp"&gt;#define __COMPUTER_H__
@@ -1112,7 +1112,7 @@ Appender 用 Layout 格式化（决定长什么样）
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="k"&gt;return&lt;/span&gt; &lt;span class="o"&gt;*&lt;/span&gt;&lt;span class="k"&gt;this&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="p"&gt;}&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;blockquote&gt;
-&lt;p&gt;同时，关于析构函数中 &lt;code&gt;delete&lt;/code&gt; 的写法，其实，析构调用时，意味着对象马上就没了，所以既不用在同一个对象上判空避免二次 &lt;code&gt;free&lt;/code&gt;，&lt;code&gt;delete&lt;/code&gt; 后也无需赋 &lt;code&gt;nullptr&lt;/code&gt;。但是这是个好习惯。&lt;/p&gt;</description></item><item><title>面向对象、代码规范、对象的创建、对象的销毁、拷贝构造函数、this 指针、赋值运算符函数</title><link>https://BohnChen.github.io/posts/studyrecord/cpp/cpp_day03/</link><pubDate>Fri, 07 Aug 2026 17:29:16 +0800</pubDate><guid>https://BohnChen.github.io/posts/studyrecord/cpp/cpp_day03/</guid><description>&lt;h1 id="面向对象代码规范对象的创建对象的销毁拷贝构造函数this-指针赋值运算符函数"&gt;面向对象、代码规范、对象的创建、对象的销毁、拷贝构造函数、this 指针、赋值运算符函数&lt;/h1&gt;
+&lt;p&gt;同时，关于析构函数中 &lt;code&gt;delete&lt;/code&gt; 的写法，其实，析构调用时，意味着对象马上就没了，所以既不用在同一个对象上判空避免二次 &lt;code&gt;free&lt;/code&gt;，&lt;code&gt;delete&lt;/code&gt; 后也无需赋 &lt;code&gt;nullptr&lt;/code&gt;。但是这是个好习惯。&lt;/p&gt;</description></item><item><title>面向对象、代码规范、对象的创建、对象的销毁、拷贝构造函数、this 指针、赋值运算符函数</title><link>https://bohnmaker.github.io/posts/studyrecord/cpp/cpp_day03/</link><pubDate>Fri, 07 Aug 2026 17:29:16 +0800</pubDate><guid>https://bohnmaker.github.io/posts/studyrecord/cpp/cpp_day03/</guid><description>&lt;h1 id="面向对象代码规范对象的创建对象的销毁拷贝构造函数this-指针赋值运算符函数"&gt;面向对象、代码规范、对象的创建、对象的销毁、拷贝构造函数、this 指针、赋值运算符函数&lt;/h1&gt;
 &lt;h2 id="面向对象"&gt;面向对象&lt;/h2&gt;
 &lt;p&gt;&lt;code&gt;C&lt;/code&gt; 语言是面向过程的语言，&lt;code&gt;C++&lt;/code&gt; 是面向对象的语言。面向过程的 &lt;code&gt;C&lt;/code&gt; 语言中，我们需要时刻关注资源的回收情况，出现一个疏忽，就可能出现&lt;code&gt;double-free&lt;/code&gt;，出现&lt;code&gt;use-after-free&lt;/code&gt;造成的程序崩溃；但是在 &lt;code&gt;cpp&lt;/code&gt; 中，从机制上减少可能犯的错误：使用构造函数让对象知道自己诞生时候的状态；使用封装机制，使得外部代码无法直接操控数据，内部操作可以防止二次释放等操作；使用析构函数，管理和释放资源。结合这些机制，组成了资源获取即初始化(Resource Acquisition Is Initialization)，其含义就是：在对象构造时获取资源，在对象析构时释放资源，把资源生命周期绑定到对象生命周期上。减少由于人的疏忽造成的巨大问题。&lt;/p&gt;
 &lt;p&gt;除此之外，&lt;code&gt;cpp&lt;/code&gt;相较于&lt;code&gt;c&lt;/code&gt;的优势还在于：&lt;/p&gt;
@@ -1230,7 +1230,7 @@ Appender 用 Layout 格式化（决定长什么样）
 不写构造函数时，编译器会生成默认的无参构造函数
 写了构造函数后，新建对象时候，必须调用构造函数初始化对象
 数据成员被初始化的顺序，只与声明顺序有关，与初始化顺序无关。
-自动进行，不能加.调用。&lt;/p&gt;</description></item><item><title>重载、强制类型转换、内联函数、C 风格和 C++风格的字符串、内存分配</title><link>https://BohnChen.github.io/posts/studyrecord/cpp/cpp_day02/</link><pubDate>Thu, 06 Aug 2026 21:28:37 +0800</pubDate><guid>https://BohnChen.github.io/posts/studyrecord/cpp/cpp_day02/</guid><description>&lt;h1 id="重载强制类型转换内联函数c-风格和-c风格的字符串内存分配"&gt;重载、强制类型转换、内联函数、C 风格和 C++风格的字符串、内存分配&lt;/h1&gt;
+自动进行，不能加.调用。&lt;/p&gt;</description></item><item><title>重载、强制类型转换、内联函数、C 风格和 C++风格的字符串、内存分配</title><link>https://bohnmaker.github.io/posts/studyrecord/cpp/cpp_day02/</link><pubDate>Thu, 06 Aug 2026 21:28:37 +0800</pubDate><guid>https://bohnmaker.github.io/posts/studyrecord/cpp/cpp_day02/</guid><description>&lt;h1 id="重载强制类型转换内联函数c-风格和-c风格的字符串内存分配"&gt;重载、强制类型转换、内联函数、C 风格和 C++风格的字符串、内存分配&lt;/h1&gt;
 &lt;h2 id="强制类型转换"&gt;强制类型转换&lt;/h2&gt;
 &lt;p&gt;在c语言中，强制类型转换通过括号就能实现，非常自由，也非常不安全。为了避免强制类型转换出现的问题，&lt;code&gt;C++ &lt;/code&gt;创造了四种&lt;strong&gt;强制类型转换运算符&lt;/strong&gt;来告诉编译器你的意图，从而让编译器最大可能对你提醒。&lt;/p&gt;
 &lt;h3 id="四种-c-cast-把不同语义拆分出去"&gt;四种 &lt;code&gt;C++ cast&lt;/code&gt; 把不同语义拆分出去:&lt;/h3&gt;
@@ -1300,7 +1300,7 @@ C 的不安全在于，强制转换无论是内置类型之间还是内置类型
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="p"&gt;}&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;类型系统替你挡掉错误调用——&lt;code&gt;const int*&lt;/code&gt; 根本传不进去 &lt;code&gt;modify&lt;/code&gt;。&lt;/p&gt;
 &lt;h4 id="3-沿继承链的错误向下转型"&gt;3. 沿继承链的错误向下转型&lt;/h4&gt;
-&lt;p&gt;&lt;code&gt;C&lt;/code&gt; 风格——不安全转换导致崩溃：&lt;/p&gt;</description></item><item><title>C/C++ 指针与内存管理核心概念辨析</title><link>https://BohnChen.github.io/posts/weeklysummary/day01qanda/</link><pubDate>Wed, 05 Aug 2026 19:17:23 +0800</pubDate><guid>https://BohnChen.github.io/posts/weeklysummary/day01qanda/</guid><description>&lt;h1 id="cc-指针与内存管理核心概念辨析"&gt;C/C++ 指针与内存管理核心概念辨析&lt;/h1&gt;
+&lt;p&gt;&lt;code&gt;C&lt;/code&gt; 风格——不安全转换导致崩溃：&lt;/p&gt;</description></item><item><title>C/C++ 指针与内存管理核心概念辨析</title><link>https://bohnmaker.github.io/posts/weeklysummary/day01qanda/</link><pubDate>Wed, 05 Aug 2026 19:17:23 +0800</pubDate><guid>https://bohnmaker.github.io/posts/weeklysummary/day01qanda/</guid><description>&lt;h1 id="cc-指针与内存管理核心概念辨析"&gt;C/C++ 指针与内存管理核心概念辨析&lt;/h1&gt;
 &lt;p&gt;本文系统梳理 C/C++ 中指针相关的易混淆概念，覆盖类型声明、空指针规范、内存错误分类、防范手段、引用与指针差异、以及智能指针的最佳实践。&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id="1-常量指针-vs-指针常量"&gt;1. 常量指针 vs 指针常量&lt;/h2&gt;
@@ -1367,13 +1367,13 @@ C 的不安全在于，强制转换无论是内置类型之间还是内置类型
 &lt;/blockquote&gt;
 &lt;hr&gt;
 &lt;h2 id="2-函数指针-vs-指针函数数组指针-vs-指针数组"&gt;2. 函数指针 vs 指针函数、数组指针 vs 指针数组&lt;/h2&gt;
-&lt;p&gt;&lt;strong&gt;这里和运算符优先级直接相关。&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>命名空间、const关键字、new/delete、引用</title><link>https://BohnChen.github.io/posts/studyrecord/cpp/cpp_day01/</link><pubDate>Tue, 04 Aug 2026 11:08:11 +0800</pubDate><guid>https://BohnChen.github.io/posts/studyrecord/cpp/cpp_day01/</guid><description>&lt;h2 id="概览"&gt;概览&lt;/h2&gt;
-&lt;img src="https://BohnChen.github.io/images/cppstudy/1_LiLi_CPP_Overlook.png" alt="cpp概览"&gt;&lt;h2 id="day1知识点"&gt;day1知识点&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;这里和运算符优先级直接相关。&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>命名空间、const关键字、new/delete、引用</title><link>https://bohnmaker.github.io/posts/studyrecord/cpp/cpp_day01/</link><pubDate>Tue, 04 Aug 2026 11:08:11 +0800</pubDate><guid>https://bohnmaker.github.io/posts/studyrecord/cpp/cpp_day01/</guid><description>&lt;h2 id="概览"&gt;概览&lt;/h2&gt;
+&lt;img src="https://bohnmaker.github.io/images/cppstudy/1_LiLi_CPP_Overlook.png" alt="cpp概览"&gt;&lt;h2 id="day1知识点"&gt;day1知识点&lt;/h2&gt;
 &lt;h3 id="c发展历史"&gt;c++发展历史&lt;/h3&gt;
 &lt;p&gt;诞生的直接原因：Bjarne博士在研究Unix内核时，发现没有合适的工具可以有效的分析由于内核分布而造成的网络流量以及如何将内核模块化
-&lt;img src="https://BohnChen.github.io/images/cppstudy/3_cpp_history.png" alt="cpp历史"&gt;&lt;/p&gt;
+&lt;img src="https://bohnmaker.github.io/images/cppstudy/3_cpp_history.png" alt="cpp历史"&gt;&lt;/p&gt;
 &lt;h3 id="c应用方向"&gt;c++应用方向&lt;/h3&gt;
-&lt;img src="https://BohnChen.github.io/images/cppstudy/2_cpp_for_what.png" alt="cpp应用方向"&gt;&lt;h3 id="命名空间"&gt;命名空间&lt;/h3&gt;
+&lt;img src="https://bohnmaker.github.io/images/cppstudy/2_cpp_for_what.png" alt="cpp应用方向"&gt;&lt;h3 id="命名空间"&gt;命名空间&lt;/h3&gt;
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-c++" data-lang="c++"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="cm"&gt;/* 
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="cm"&gt;// 为了避免不经意间的名称冲突，让重复名称被正确管理，创造了命名空间
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="cm"&gt;正确使用命名空间，我们有三种方法：

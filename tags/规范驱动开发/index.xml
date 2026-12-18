@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>规范驱动开发 on BohnMaker</title><link>https://BohnChen.github.io/tags/%E8%A7%84%E8%8C%83%E9%A9%B1%E5%8A%A8%E5%BC%80%E5%8F%91/</link><description>Recent content in 规范驱动开发 on BohnMaker</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Wed, 16 Sep 2026 10:00:00 +0800</lastBuildDate><atom:link href="https://BohnChen.github.io/tags/%E8%A7%84%E8%8C%83%E9%A9%B1%E5%8A%A8%E5%BC%80%E5%8F%91/index.xml" rel="self" type="application/rss+xml"/><item><title>规范驱动开发 (SDD)：在 AI Coding 浪潮中掌控确定性</title><link>https://BohnChen.github.io/posts/weeklysummary/specificationdrivendevelopment/</link><pubDate>Wed, 16 Sep 2026 10:00:00 +0800</pubDate><guid>https://BohnChen.github.io/posts/weeklysummary/specificationdrivendevelopment/</guid><description>&lt;img src="https://BohnChen.github.io/images/zhiyuan_2/sdd_cover.png" alt="规范驱动开发 (SDD)"&gt;&lt;p&gt;在上一篇文章&lt;a href="https://BohnChen.github.io/posts/weeklysummary/studysoftwareinagiera/"&gt;《在这个直奔 AGI 的时代，学点编程吧》&lt;/a&gt;中，我们聊到了当下 AI 辅助编码的一个核心痛点：&lt;/p&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>规范驱动开发 on BohnMaker</title><link>https://bohnmaker.github.io/tags/%E8%A7%84%E8%8C%83%E9%A9%B1%E5%8A%A8%E5%BC%80%E5%8F%91/</link><description>Recent content in 规范驱动开发 on BohnMaker</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Wed, 16 Sep 2026 10:00:00 +0800</lastBuildDate><atom:link href="https://bohnmaker.github.io/tags/%E8%A7%84%E8%8C%83%E9%A9%B1%E5%8A%A8%E5%BC%80%E5%8F%91/index.xml" rel="self" type="application/rss+xml"/><item><title>规范驱动开发 (SDD)：在 AI Coding 浪潮中掌控确定性</title><link>https://bohnmaker.github.io/posts/weeklysummary/specificationdrivendevelopment/</link><pubDate>Wed, 16 Sep 2026 10:00:00 +0800</pubDate><guid>https://bohnmaker.github.io/posts/weeklysummary/specificationdrivendevelopment/</guid><description>&lt;img src="https://bohnmaker.github.io/images/zhiyuan_2/sdd_cover.png" alt="规范驱动开发 (SDD)"&gt;&lt;p&gt;在上一篇文章&lt;a href="https://bohnmaker.github.io/posts/weeklysummary/studysoftwareinagiera/"&gt;《在这个直奔 AGI 的时代，学点编程吧》&lt;/a&gt;中，我们聊到了当下 AI 辅助编码的一个核心痛点：&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;&lt;strong&gt;“一个工程能力差的人，搭配上 AI 后，产出屎山的效率可以达到先前的数倍。”&lt;/strong&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
@@ -8,7 +8,7 @@
 &lt;hr&gt;
 &lt;h2 id="驱动范式的演进从-tddbdd-到-sdd"&gt;驱动范式的演进：从 TDD、BDD 到 SDD&lt;/h2&gt;
 &lt;p&gt;要理解 SDD，我们先来看看软件工程史上三次关于“用什么驱动开发”的重要思考跃迁：&lt;/p&gt;
-&lt;img src="https://BohnChen.github.io/images/zhiyuan_2/tdd_bdd_sdd_evolution.png" alt="从 TDD、BDD 到 SDD 的演变"&gt;&lt;h3 id="1-tddtest-driven-development测试驱动开发"&gt;1. TDD（Test-Driven Development，测试驱动开发）&lt;/h3&gt;
+&lt;img src="https://bohnmaker.github.io/images/zhiyuan_2/tdd_bdd_sdd_evolution.png" alt="从 TDD、BDD 到 SDD 的演变"&gt;&lt;h3 id="1-tddtest-driven-development测试驱动开发"&gt;1. TDD（Test-Driven Development，测试驱动开发）&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;核心口号&lt;/strong&gt;：“红 → 绿 → 重构”。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;核心命题&lt;/strong&gt;：在写业务代码前，先写单测（红），再写极简代码让测试通过（绿），最后优化设计（重构）。它验证的是&lt;strong&gt;代码实现是否符合程序员的技术预期&lt;/strong&gt;。&lt;/li&gt;
@@ -38,7 +38,7 @@
 &lt;h2 id="为什么一定要做-sdd"&gt;为什么一定要做 SDD？&lt;/h2&gt;
 &lt;p&gt;在没有 AI 的年代，虽然也有人提倡规范与形式化，但难以落地，因为&lt;strong&gt;人工维护高精度规范并手动翻译成代码的成本过于高昂&lt;/strong&gt;。&lt;/p&gt;
 &lt;p&gt;但当大语言模型（如 Claude 3.7 / GPT-4o / DeepSeek 等）具备了强大的语义理解和代码生成能力后，整个等式发生了质的逆转：&lt;/p&gt;
-&lt;img src="https://BohnChen.github.io/images/zhiyuan_2/sdd_vs_traditional_dev.png" alt="传统手工开发 vs 规范驱动开发 (SDD)"&gt;&lt;ol&gt;
+&lt;img src="https://bohnmaker.github.io/images/zhiyuan_2/sdd_vs_traditional_dev.png" alt="传统手工开发 vs 规范驱动开发 (SDD)"&gt;&lt;ol&gt;
 &lt;li&gt;&lt;strong&gt;消除无边界幻觉与屎山膨胀&lt;/strong&gt;&lt;br&gt;
 直接用口头 Prompt 让 AI 编程，AI 往往倾向于打补丁（写一层层嵌套的 &lt;code&gt;if-else&lt;/code&gt;），最后陷入“改好 A 坏了 B”的无限修 Bug 循环。SDD 通过&lt;strong&gt;前置契约约束&lt;/strong&gt;，给 AI 戴上了紧箍咒。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;人类升维：从码农变为系统总规约师&lt;/strong&gt;&lt;br&gt;

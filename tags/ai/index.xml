@@ -1,6 +1,6 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>AI on BohnMaker</title><link>https://BohnChen.github.io/tags/ai/</link><description>Recent content in AI on BohnMaker</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Fri, 23 Oct 2026 21:40:46 +0800</lastBuildDate><atom:link href="https://BohnChen.github.io/tags/ai/index.xml" rel="self" type="application/rss+xml"/><item><title>RT2 阅读三：我们什么时候参数量和模型效果正相关的？</title><link>https://BohnChen.github.io/posts/weeklysummary/rt3reading_3/</link><pubDate>Fri, 23 Oct 2026 21:40:46 +0800</pubDate><guid>https://BohnChen.github.io/posts/weeklysummary/rt3reading_3/</guid><description>&lt;h2 id="模型架构和预训练底座"&gt;模型架构和预训练底座&lt;/h2&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>AI on BohnMaker</title><link>https://bohnmaker.github.io/tags/ai/</link><description>Recent content in AI on BohnMaker</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Fri, 23 Oct 2026 21:40:46 +0800</lastBuildDate><atom:link href="https://bohnmaker.github.io/tags/ai/index.xml" rel="self" type="application/rss+xml"/><item><title>RT2 阅读三：我们什么时候参数量和模型效果正相关的？</title><link>https://bohnmaker.github.io/posts/weeklysummary/rt3reading_3/</link><pubDate>Fri, 23 Oct 2026 21:40:46 +0800</pubDate><guid>https://bohnmaker.github.io/posts/weeklysummary/rt3reading_3/</guid><description>&lt;h2 id="模型架构和预训练底座"&gt;模型架构和预训练底座&lt;/h2&gt;
 &lt;h2 id="常识和动作同步进行的-co-fine-tuning"&gt;常识和动作同步进行的 Co-fine-tuning&lt;/h2&gt;
-&lt;h2 id="闭环部署机制"&gt;闭环部署机制&lt;/h2&gt;</description></item><item><title>RT-2：让动作“伪装”成词元</title><link>https://BohnChen.github.io/posts/weeklysummary/rt2reading_2/</link><pubDate>Fri, 23 Oct 2026 10:21:40 +0800</pubDate><guid>https://BohnChen.github.io/posts/weeklysummary/rt2reading_2/</guid><description>&lt;img src="https://BohnChen.github.io/images/rt2/rt2_part2_cover.png" alt="RT-2: 动作是如何伪装成词元的"&gt;&lt;p&gt;这篇论文的&lt;a href="https://robotics-transformer2.github.io/"&gt;官方网站&lt;/a&gt;做得很直观，上面有动作装箱的动态演示和大量真机操作视频。看几段机械臂找物体的视频，对理解论文效果很有帮助。&lt;/p&gt;
+&lt;h2 id="闭环部署机制"&gt;闭环部署机制&lt;/h2&gt;</description></item><item><title>RT-2：让动作“伪装”成词元</title><link>https://bohnmaker.github.io/posts/weeklysummary/rt2reading_2/</link><pubDate>Fri, 23 Oct 2026 10:21:40 +0800</pubDate><guid>https://bohnmaker.github.io/posts/weeklysummary/rt2reading_2/</guid><description>&lt;img src="https://bohnmaker.github.io/images/rt2/rt2_part2_cover.png" alt="RT-2: 动作是如何伪装成词元的"&gt;&lt;p&gt;这篇论文的&lt;a href="https://robotics-transformer2.github.io/"&gt;官方网站&lt;/a&gt;做得很直观，上面有动作装箱的动态演示和大量真机操作视频。看几段机械臂找物体的视频，对理解论文效果很有帮助。&lt;/p&gt;
 &lt;p&gt;至于配套的代码仓库，Google 并没有开源 RT-2 的完整权重和训练管线，社区开源镜像也已停更多年，不需要花时间在上面折腾运行环境。&lt;/p&gt;
 &lt;p&gt;我们直接聚焦论文的核心技术思想：动作到底是怎么统一到大模型里的。&lt;/p&gt;
 &lt;h2 id="端到端的统一表达"&gt;端到端的统一表达&lt;/h2&gt;
@@ -41,7 +41,7 @@ $$a_t = [\Delta x, \Delta y, \Delta z, \Delta \text{roll}, \Delta \text{pitch}, 
 $$\text{bin\_index} = \text{round}\left( 255 \times \frac{v - v_{\min}}{v_{\max} - v_{\min}} \right)$$&lt;p&gt;原本一串带小数点的物理量：
 &lt;/p&gt;
 $$[-0.012, +0.035, -0.005, +0.1^\circ, -1.2^\circ, +0.0^\circ, 1, 0]$$&lt;p&gt;经过装箱后，直接变成了 8 个在 $[0, 255]$ 范围内的整数：
-&lt;/p&gt;</description></item><item><title>RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control 阅读一</title><link>https://BohnChen.github.io/posts/weeklysummary/rt2reading_1/</link><pubDate>Tue, 20 Oct 2026 15:03:50 +0800</pubDate><guid>https://BohnChen.github.io/posts/weeklysummary/rt2reading_1/</guid><description>&lt;img src="https://BohnChen.github.io/images/rt2/rt2_cover.png" alt="RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control"&gt;&lt;p&gt;我们来读一篇具身智能（Embodied AI）和机器人学习领域非常里程碑式的一篇论文（由 Google DeepMind 于 2023 年发表）。&lt;/p&gt;
+&lt;/p&gt;</description></item><item><title>RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control 阅读一</title><link>https://bohnmaker.github.io/posts/weeklysummary/rt2reading_1/</link><pubDate>Tue, 20 Oct 2026 15:03:50 +0800</pubDate><guid>https://bohnmaker.github.io/posts/weeklysummary/rt2reading_1/</guid><description>&lt;img src="https://bohnmaker.github.io/images/rt2/rt2_cover.png" alt="RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control"&gt;&lt;p&gt;我们来读一篇具身智能（Embodied AI）和机器人学习领域非常里程碑式的一篇论文（由 Google DeepMind 于 2023 年发表）。&lt;/p&gt;
 &lt;p&gt;它的核心标题非常直白地总结了整篇论文在做的事：&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;&lt;strong&gt;RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control&lt;/strong&gt;&lt;br&gt;
@@ -97,7 +97,7 @@ $$[-0.012, +0.035, -0.005, +0.1^\circ, -1.2^\circ, +0.0^\circ, 1, 0]$$&lt;p&gt;�
 &lt;h2 id="动作怎么变成词元"&gt;动作怎么变成词元&lt;/h2&gt;
 &lt;p&gt;这是 RT-2 最精妙的地方。大语言模型本质上是一个“文字接龙游戏”——输入一段话/一张图，它预测下一个出现的 Token（词元）。&lt;/p&gt;
 &lt;p&gt;机械臂的动作明明是一堆连续的物理浮点数（比如 X 轴移动 0.12 米，夹爪开合度 0.85），怎么变成“词”呢？&lt;/p&gt;
-&lt;img src="https://BohnChen.github.io/images/rt2/action_tokenization_pipeline.png" alt="机器人动作的“词元化”三步流水线"&gt;&lt;h3 id="1-机械臂动作包含什么"&gt;1. 机械臂动作包含什么？&lt;/h3&gt;
+&lt;img src="https://bohnmaker.github.io/images/rt2/action_tokenization_pipeline.png" alt="机器人动作的“词元化”三步流水线"&gt;&lt;h3 id="1-机械臂动作包含什么"&gt;1. 机械臂动作包含什么？&lt;/h3&gt;
 &lt;p&gt;RT-2 控制的机械臂在每个时间步需要输出 8 个维度的数值：&lt;/p&gt;
 &lt;table&gt;
 	&lt;thead&gt;
@@ -142,7 +142,7 @@ $$[-0.012, +0.035, -0.005, +0.1^\circ, -1.2^\circ, +0.0^\circ, 1, 0]$$&lt;p&gt;�
 	&lt;/tbody&gt;
 &lt;/table&gt;
 &lt;h3 id="2-离散化装箱quantization--binning"&gt;2. 离散化装箱（Quantization / Binning）&lt;/h3&gt;
-&lt;p&gt;大模型不能直接输出无穷精度的连续实数（比如 0.123456&amp;hellip;），但可以输出离散的整数等级。作者把每一个维度的可能取值范围（比如 &lt;code&gt;[-1, 1]&lt;/code&gt; 米），平均切成 256 个小格子（bins）：&lt;/p&gt;</description></item><item><title>AI 输出的每个字，是思考出来的吗？</title><link>https://BohnChen.github.io/posts/weeklysummary/howaithink/</link><pubDate>Tue, 20 Oct 2026 10:32:54 +0800</pubDate><guid>https://BohnChen.github.io/posts/weeklysummary/howaithink/</guid><description>&lt;img src="https://BohnChen.github.io/images/how_ai_think/how_ai_think_cover.png" alt="AI 输出的每个字，是思考出来的吗？"&gt;&lt;p&gt;在&lt;a href="https://BohnChen.github.io/posts/weeklysummary/whatistoken/"&gt;上一篇文章&lt;/a&gt;中，我们聊了 Token 的本质——它是分词器把人类文本切碎、放入“内部词典”后的切片与编号。我们调用 API 付的费用，很大一部分也是按处理与生成的 Token 数量来计费的。&lt;/p&gt;
+&lt;p&gt;大模型不能直接输出无穷精度的连续实数（比如 0.123456&amp;hellip;），但可以输出离散的整数等级。作者把每一个维度的可能取值范围（比如 &lt;code&gt;[-1, 1]&lt;/code&gt; 米），平均切成 256 个小格子（bins）：&lt;/p&gt;</description></item><item><title>AI 输出的每个字，是思考出来的吗？</title><link>https://bohnmaker.github.io/posts/weeklysummary/howaithink/</link><pubDate>Tue, 20 Oct 2026 10:32:54 +0800</pubDate><guid>https://bohnmaker.github.io/posts/weeklysummary/howaithink/</guid><description>&lt;img src="https://bohnmaker.github.io/images/how_ai_think/how_ai_think_cover.png" alt="AI 输出的每个字，是思考出来的吗？"&gt;&lt;p&gt;在&lt;a href="https://bohnmaker.github.io/posts/weeklysummary/whatistoken/"&gt;上一篇文章&lt;/a&gt;中，我们聊了 Token 的本质——它是分词器把人类文本切碎、放入“内部词典”后的切片与编号。我们调用 API 付的费用，很大一部分也是按处理与生成的 Token 数量来计费的。&lt;/p&gt;
 &lt;p&gt;但这也引出了一个常常让人困惑的问题：&lt;/p&gt;
 &lt;p&gt;既然大模型吐出来的文字只是一串拼起来的 Token，那它到底算不算在“思考”？为什么它能准确拼出我们想要的答案，甚至能写代码、解微积分、指挥机器人？如果它在思考，这个思考过程本身到底消耗了什么？&lt;/p&gt;
 &lt;hr&gt;
@@ -172,7 +172,7 @@ $$[-0.012, +0.035, -0.005, +0.1^\circ, -1.2^\circ, +0.0^\circ, 1, 0]$$&lt;p&gt;�
 &lt;hr&gt;
 &lt;h2 id="2-ai-每吐出一个词经历了什么"&gt;2. AI 每吐出一个词，经历了什么？&lt;/h2&gt;
 &lt;p&gt;把大模型生成下一个词的“内部流水线”放慢动作，核心主要由以下几个环节构成：&lt;/p&gt;
-&lt;img src="https://BohnChen.github.io/images/how_ai_think/next_token_pipeline.png" alt="大模型生成下一个词（Next-Token）流水线"&gt;&lt;h3 id="21-高维几何里的向量计算embedding--attention"&gt;2.1 高维几何里的“向量计算”（Embedding &amp;amp; Attention）&lt;/h3&gt;
+&lt;img src="https://bohnmaker.github.io/images/how_ai_think/next_token_pipeline.png" alt="大模型生成下一个词（Next-Token）流水线"&gt;&lt;h3 id="21-高维几何里的向量计算embedding--attention"&gt;2.1 高维几何里的“向量计算”（Embedding &amp;amp; Attention）&lt;/h3&gt;
 &lt;p&gt;大模型的神经网络无法直接读取字符，每个词在被分词器切分成 Token 后，会被投射成一个包含数千个维度的空间坐标（向量，Vector Embedding）。&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;几何空间上的近邻关系：&lt;/strong&gt; 语义相近的词，在向量空间中的距离也更近（例如“国王”与“王后”，“草莓”与“水果”）；&lt;/li&gt;
@@ -195,7 +195,7 @@ $$[-0.012, +0.035, -0.005, +0.1^\circ, -1.2^\circ, +0.0^\circ, 1, 0]$$&lt;p&gt;�
 &lt;h2 id="3-思考过程到底消耗-token-吗"&gt;3. 思考过程到底消耗 Token 吗？&lt;/h2&gt;
 &lt;p&gt;搞清楚了接龙的原理，回到核心问题：&lt;strong&gt;AI 思考时，到底消不消耗 Token？&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;答案要分两个层次来看：&lt;strong&gt;内部的“隐式计算”&lt;/strong&gt;，以及 &lt;strong&gt;外部的“显式思考过程”&lt;/strong&gt;。&lt;/p&gt;
-&lt;img src="https://BohnChen.github.io/images/how_ai_think/compute_vs_cot.png" alt="大模型隐式计算与显式思考对比"&gt;&lt;h3 id="31-内部隐式计算消耗算力但不消耗计费-token"&gt;3.1 内部隐式计算：消耗算力，但不消耗计费 Token&lt;/h3&gt;
+&lt;img src="https://bohnmaker.github.io/images/how_ai_think/compute_vs_cot.png" alt="大模型隐式计算与显式思考对比"&gt;&lt;h3 id="31-内部隐式计算消耗算力但不消耗计费-token"&gt;3.1 内部隐式计算：消耗算力，但不消耗计费 Token&lt;/h3&gt;
 &lt;p&gt;当一个或一组 Token 输入模型后，在吐出下一个 Token 之前，模型内部发生了极大规模的矩阵乘法运算。&lt;/p&gt;
 &lt;p&gt;以一个 70B（700 亿）参数的模型为例，为了猜测下一个词，GPU 内部要执行上千亿次浮点运算（FLOPs）。这部分算力完全发生在 GPU 显存和张量核心（Tensor Cores）内部：&lt;/p&gt;
 &lt;ul&gt;
@@ -204,7 +204,7 @@ $$[-0.012, +0.035, -0.005, +0.1^\circ, -1.2^\circ, +0.0^\circ, 1, 0]$$&lt;p&gt;�
 &lt;li&gt;这一步很像人脑神经元电信号的闪烁，只要没被诉诸笔端或说出口，就属于内部开销。&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3 id="32-显式思考过程必须消耗额外的-token"&gt;3.2 显式思考过程：必须消耗额外的 Token&lt;/h3&gt;
-&lt;p&gt;既然内部有这么庞大的运算，为什么面对复杂推理题时，模型还是经常会“张嘴就错”？&lt;/p&gt;</description></item><item><title>AI 小概念之——什么是 token ?</title><link>https://BohnChen.github.io/posts/weeklysummary/whatistoken/</link><pubDate>Mon, 19 Oct 2026 21:25:55 +0800</pubDate><guid>https://BohnChen.github.io/posts/weeklysummary/whatistoken/</guid><description>&lt;img src="https://BohnChen.github.io/images/ai_era/what_is_token_cover.png" alt="AI 小概念之——什么是 token ?"&gt;&lt;p&gt;最近看到阿加犀智能科技的官方公众号发了一篇文章，为了庆祝其在端侧大模型部署上取得的成绩。文章开头便说：&lt;/p&gt;
+&lt;p&gt;既然内部有这么庞大的运算，为什么面对复杂推理题时，模型还是经常会“张嘴就错”？&lt;/p&gt;</description></item><item><title>AI 小概念之——什么是 token ?</title><link>https://bohnmaker.github.io/posts/weeklysummary/whatistoken/</link><pubDate>Mon, 19 Oct 2026 21:25:55 +0800</pubDate><guid>https://bohnmaker.github.io/posts/weeklysummary/whatistoken/</guid><description>&lt;img src="https://bohnmaker.github.io/images/ai_era/what_is_token_cover.png" alt="AI 小概念之——什么是 token ?"&gt;&lt;p&gt;最近看到阿加犀智能科技的官方公众号发了一篇文章，为了庆祝其在端侧大模型部署上取得的成绩。文章开头便说：&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;“阿加犀智能科技在高通跃龙 IQ10 平台成功运行 Qwen3-Next-80B 大模型，当前实测 Prefill 速度达到 300+ tok/s，Decode 速度达到 20+ tok/s，上下文长度突破 16K。”&lt;/p&gt;
 &lt;/blockquote&gt;
@@ -242,7 +242,7 @@ $$[-0.012, +0.035, -0.005, +0.1^\circ, -1.2^\circ, +0.0^\circ, 1, 0]$$&lt;p&gt;�
 &lt;li&gt;拿着之前的输入 + &lt;code&gt;&amp;quot;今天&amp;quot;&lt;/code&gt;，预测第 2 个 Token（比如 &lt;code&gt;&amp;quot;天气&amp;quot;&lt;/code&gt;）；&lt;/li&gt;
 &lt;li&gt;接着预测第 3 个 Token……&lt;/li&gt;
 &lt;/ol&gt;
-&lt;p&gt;&lt;strong&gt;Tokens/s（每秒生成的 Token 数）&lt;/strong&gt;：&lt;/p&gt;</description></item><item><title>读《AI未来已来：CEO、组织、个人的时代红利》有感（下）</title><link>https://BohnChen.github.io/posts/weeklysummary/aiera_2/</link><pubDate>Mon, 28 Sep 2026 15:28:40 +0800</pubDate><guid>https://BohnChen.github.io/posts/weeklysummary/aiera_2/</guid><description>&lt;img src="https://BohnChen.github.io/images/ai_era/ai_era_part2_cover.png" alt="读《AI未来已来：CEO、组织、个人的时代红利》有感（下）"&gt;&lt;p&gt;上一篇文章中，介绍了 AI 的发展形态，将 AI 的发展与三次工业革命做了对比。开复博士书中的后半段，描述了对于组织的未来形式和 AI 在 CXO 日常工作管理上可以用到的场景。同时，他场景式地介绍了团队打造的、自己深度使用的“老板AI”。在组织管理上，开复博士的“老板AI”，一定会让你眼前一亮。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Tokens/s（每秒生成的 Token 数）&lt;/strong&gt;：&lt;/p&gt;</description></item><item><title>读《AI未来已来：CEO、组织、个人的时代红利》有感（下）</title><link>https://bohnmaker.github.io/posts/weeklysummary/aiera_2/</link><pubDate>Mon, 28 Sep 2026 15:28:40 +0800</pubDate><guid>https://bohnmaker.github.io/posts/weeklysummary/aiera_2/</guid><description>&lt;img src="https://bohnmaker.github.io/images/ai_era/ai_era_part2_cover.png" alt="读《AI未来已来：CEO、组织、个人的时代红利》有感（下）"&gt;&lt;p&gt;上一篇文章中，介绍了 AI 的发展形态，将 AI 的发展与三次工业革命做了对比。开复博士书中的后半段，描述了对于组织的未来形式和 AI 在 CXO 日常工作管理上可以用到的场景。同时，他场景式地介绍了团队打造的、自己深度使用的“老板AI”。在组织管理上，开复博士的“老板AI”，一定会让你眼前一亮。&lt;/p&gt;
 &lt;p&gt;但是这篇文章我想将感想的焦点，放在个人贡献者的未来这个点上，这是我最想知道的事情，如果你也在迷茫，希望我亲手敲下的这千二百字，可以给你一些启示。&lt;/p&gt;
 &lt;h2 id="组织--ai会是什么样子"&gt;“组织 + AI”会是什么样子&lt;/h2&gt;
 &lt;p&gt;AI 管理的组织，既然有希望解决组织的痛点，那么 AI 介入之后，那将是什么局面呢？&lt;/p&gt;
@@ -273,7 +273,7 @@ $$[-0.012, +0.035, -0.005, +0.1^\circ, -1.2^\circ, +0.0^\circ, 1, 0]$$&lt;p&gt;�
 &lt;p&gt;开复博士用海尔的张瑞敏先生，史蒂夫·乔布斯等几位著名人士的判断力和取得的成绩，为我们展现了 AI 所没有的，人性散发的光辉——勇气、美感、同理心等，在这些光辉驱使下，这些佼佼者们获得了巨大成功。&lt;/p&gt;
 &lt;p&gt;李健先生讲，“迷茫是一件好事，迷茫说明你开始认识自己了”。当那个“富饶”的时代来临，我们也许比其他任何时候都更需要生命的意义，无论在什么浪潮之下，希望我们都能回答好自己内心的声音。&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;怕什么真理无穷，进一寸有进一寸的欢喜。&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;与君共勉。&lt;/p&gt;</description></item><item><title>读《AI未来已来：CEO、组织、个人的时代红利》有感（上）</title><link>https://BohnChen.github.io/posts/weeklysummary/aiera_1/</link><pubDate>Mon, 28 Sep 2026 11:21:21 +0800</pubDate><guid>https://BohnChen.github.io/posts/weeklysummary/aiera_1/</guid><description>&lt;img src="https://BohnChen.github.io/images/ai_era/ai_era_part1_cover.png" alt="读《AI未来已来：CEO、组织、个人的时代红利》有感（上）"&gt;&lt;p&gt;第一次读李开复博士写的书，是他在 2017 年出版的《人工智能》。那天走进新华书店，看到书架的显眼位置，摆放着一本《人工智能》，带着了解的心态，我拿了起来，当天我就在书店看完了全文。&lt;/p&gt;
+&lt;p&gt;与君共勉。&lt;/p&gt;</description></item><item><title>读《AI未来已来：CEO、组织、个人的时代红利》有感（上）</title><link>https://bohnmaker.github.io/posts/weeklysummary/aiera_1/</link><pubDate>Mon, 28 Sep 2026 11:21:21 +0800</pubDate><guid>https://bohnmaker.github.io/posts/weeklysummary/aiera_1/</guid><description>&lt;img src="https://bohnmaker.github.io/images/ai_era/ai_era_part1_cover.png" alt="读《AI未来已来：CEO、组织、个人的时代红利》有感（上）"&gt;&lt;p&gt;第一次读李开复博士写的书，是他在 2017 年出版的《人工智能》。那天走进新华书店，看到书架的显眼位置，摆放着一本《人工智能》，带着了解的心态，我拿了起来，当天我就在书店看完了全文。&lt;/p&gt;
 &lt;p&gt;我仍然记得书中提到的一些观点：开复博士提到了 AI 的发展将催生的未来自动驾驶的火热，提到了未来人类应该从事什么行业才相对安全。&lt;/p&gt;
 &lt;p&gt;要知道，从体感上来讲，彼时，还是各大厂商比拼智能手机的时代。简单一查，根据 21财经 的文章和数据，2017 年，华为的手机销量，&lt;a href="https://m.21jingji.com/article/20180121/herald/51e9f7a08be0609eff478c835263522a.html"&gt;更是突破亿台&lt;/a&gt;。&lt;/p&gt;
 &lt;p&gt;在看到了今天汽车市场的火爆，传统大牌汽车厂商被迫转型，自动驾驶成为了汽车厂商新的竞争布局之后，回望开复博士当时的观点，我不得不深受震撼。&lt;/p&gt;
@@ -307,7 +307,7 @@ $$[-0.012, +0.035, -0.005, +0.1^\circ, -1.2^\circ, +0.0^\circ, 1, 0]$$&lt;p&gt;�
 &lt;p&gt;AI 2.0 最初带给我们的，只是与我们表达思想和交流的工具，之后，图像理解能力被整合了进来，再往后，音频、视频、代码等形态被打通，一个模型终于可以在不同模态之间无缝切换和关联。&lt;/p&gt;
 &lt;p&gt;之后 AI 学会了编程，这时，AI 不止可以交流思想，理解信息，还知道了该怎么操作。它有了自己跟计算机交互的方式，区别于我们点击鼠标和键盘，它使用编程直接与计算机交互，完成所需的任务。&lt;/p&gt;
 &lt;p&gt;至此，AI 走完了四大阶梯：从聊天机器人，到工具性 AI（如翻译）， 到副驾驶 AI （给你建议），再到智能体（它来决策和执行）。&lt;/p&gt;
-&lt;p&gt;针对组织来讲，当通用模型成为公共设施后，每家公司都能以极低成本获取基础智能，那么真正可以拉开差距的，是只有某家公司才拥有的独家数据。这些数据也许在设备的运行录音中，也许在客服对话的音频里，也许在厂房的监控视频中。&lt;/p&gt;</description></item><item><title>规范驱动开发 (SDD)：在 AI Coding 浪潮中掌控确定性</title><link>https://BohnChen.github.io/posts/weeklysummary/specificationdrivendevelopment/</link><pubDate>Wed, 16 Sep 2026 10:00:00 +0800</pubDate><guid>https://BohnChen.github.io/posts/weeklysummary/specificationdrivendevelopment/</guid><description>&lt;img src="https://BohnChen.github.io/images/zhiyuan_2/sdd_cover.png" alt="规范驱动开发 (SDD)"&gt;&lt;p&gt;在上一篇文章&lt;a href="https://BohnChen.github.io/posts/weeklysummary/studysoftwareinagiera/"&gt;《在这个直奔 AGI 的时代，学点编程吧》&lt;/a&gt;中，我们聊到了当下 AI 辅助编码的一个核心痛点：&lt;/p&gt;
+&lt;p&gt;针对组织来讲，当通用模型成为公共设施后，每家公司都能以极低成本获取基础智能，那么真正可以拉开差距的，是只有某家公司才拥有的独家数据。这些数据也许在设备的运行录音中，也许在客服对话的音频里，也许在厂房的监控视频中。&lt;/p&gt;</description></item><item><title>规范驱动开发 (SDD)：在 AI Coding 浪潮中掌控确定性</title><link>https://bohnmaker.github.io/posts/weeklysummary/specificationdrivendevelopment/</link><pubDate>Wed, 16 Sep 2026 10:00:00 +0800</pubDate><guid>https://bohnmaker.github.io/posts/weeklysummary/specificationdrivendevelopment/</guid><description>&lt;img src="https://bohnmaker.github.io/images/zhiyuan_2/sdd_cover.png" alt="规范驱动开发 (SDD)"&gt;&lt;p&gt;在上一篇文章&lt;a href="https://bohnmaker.github.io/posts/weeklysummary/studysoftwareinagiera/"&gt;《在这个直奔 AGI 的时代，学点编程吧》&lt;/a&gt;中，我们聊到了当下 AI 辅助编码的一个核心痛点：&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;&lt;strong&gt;“一个工程能力差的人，搭配上 AI 后，产出屎山的效率可以达到先前的数倍。”&lt;/strong&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
@@ -317,7 +317,7 @@ $$[-0.012, +0.035, -0.005, +0.1^\circ, -1.2^\circ, +0.0^\circ, 1, 0]$$&lt;p&gt;�
 &lt;hr&gt;
 &lt;h2 id="驱动范式的演进从-tddbdd-到-sdd"&gt;驱动范式的演进：从 TDD、BDD 到 SDD&lt;/h2&gt;
 &lt;p&gt;要理解 SDD，我们先来看看软件工程史上三次关于“用什么驱动开发”的重要思考跃迁：&lt;/p&gt;
-&lt;img src="https://BohnChen.github.io/images/zhiyuan_2/tdd_bdd_sdd_evolution.png" alt="从 TDD、BDD 到 SDD 的演变"&gt;&lt;h3 id="1-tddtest-driven-development测试驱动开发"&gt;1. TDD（Test-Driven Development，测试驱动开发）&lt;/h3&gt;
+&lt;img src="https://bohnmaker.github.io/images/zhiyuan_2/tdd_bdd_sdd_evolution.png" alt="从 TDD、BDD 到 SDD 的演变"&gt;&lt;h3 id="1-tddtest-driven-development测试驱动开发"&gt;1. TDD（Test-Driven Development，测试驱动开发）&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;核心口号&lt;/strong&gt;：“红 → 绿 → 重构”。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;核心命题&lt;/strong&gt;：在写业务代码前，先写单测（红），再写极简代码让测试通过（绿），最后优化设计（重构）。它验证的是&lt;strong&gt;代码实现是否符合程序员的技术预期&lt;/strong&gt;。&lt;/li&gt;
@@ -347,7 +347,7 @@ $$[-0.012, +0.035, -0.005, +0.1^\circ, -1.2^\circ, +0.0^\circ, 1, 0]$$&lt;p&gt;�
 &lt;h2 id="为什么一定要做-sdd"&gt;为什么一定要做 SDD？&lt;/h2&gt;
 &lt;p&gt;在没有 AI 的年代，虽然也有人提倡规范与形式化，但难以落地，因为&lt;strong&gt;人工维护高精度规范并手动翻译成代码的成本过于高昂&lt;/strong&gt;。&lt;/p&gt;
 &lt;p&gt;但当大语言模型（如 Claude 3.7 / GPT-4o / DeepSeek 等）具备了强大的语义理解和代码生成能力后，整个等式发生了质的逆转：&lt;/p&gt;
-&lt;img src="https://BohnChen.github.io/images/zhiyuan_2/sdd_vs_traditional_dev.png" alt="传统手工开发 vs 规范驱动开发 (SDD)"&gt;&lt;ol&gt;
+&lt;img src="https://bohnmaker.github.io/images/zhiyuan_2/sdd_vs_traditional_dev.png" alt="传统手工开发 vs 规范驱动开发 (SDD)"&gt;&lt;ol&gt;
 &lt;li&gt;&lt;strong&gt;消除无边界幻觉与屎山膨胀&lt;/strong&gt;&lt;br&gt;
 直接用口头 Prompt 让 AI 编程，AI 往往倾向于打补丁（写一层层嵌套的 &lt;code&gt;if-else&lt;/code&gt;），最后陷入“改好 A 坏了 B”的无限修 Bug 循环。SDD 通过&lt;strong&gt;前置契约约束&lt;/strong&gt;，给 AI 戴上了紧箍咒。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;人类升维：从码农变为系统总规约师&lt;/strong&gt;&lt;br&gt;
@@ -357,7 +357,7 @@ $$[-0.012, +0.035, -0.005, +0.1^\circ, -1.2^\circ, +0.0^\circ, 1, 0]$$&lt;p&gt;�
 &lt;/ol&gt;
 &lt;hr&gt;
 &lt;h2 id="怎样落地-sdd标准工作流与案例"&gt;怎样落地 SDD？标准工作流与案例&lt;/h2&gt;
-&lt;p&gt;SDD 的核心铁律是：&lt;strong&gt;Define what and why before deciding how to build it（在思考怎么做之前，先严谨定义做什么和为什么做）。&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>在这个直奔 AGI 的时代，学点编程吧</title><link>https://BohnChen.github.io/posts/weeklysummary/studysoftwareinagiera/</link><pubDate>Tue, 15 Sep 2026 15:25:49 +0800</pubDate><guid>https://BohnChen.github.io/posts/weeklysummary/studysoftwareinagiera/</guid><description>&lt;img src="https://BohnChen.github.io/images/zhiyuan_1/agi_study_cover.png" alt="在这个直奔 AGI 的时代，学点编程吧"&gt;&lt;h2 id="ai-is-you当生产力工具反噬认知"&gt;AI is You：当生产力工具反噬认知&lt;/h2&gt;
+&lt;p&gt;SDD 的核心铁律是：&lt;strong&gt;Define what and why before deciding how to build it（在思考怎么做之前，先严谨定义做什么和为什么做）。&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>在这个直奔 AGI 的时代，学点编程吧</title><link>https://bohnmaker.github.io/posts/weeklysummary/studysoftwareinagiera/</link><pubDate>Tue, 15 Sep 2026 15:25:49 +0800</pubDate><guid>https://bohnmaker.github.io/posts/weeklysummary/studysoftwareinagiera/</guid><description>&lt;img src="https://bohnmaker.github.io/images/zhiyuan_1/agi_study_cover.png" alt="在这个直奔 AGI 的时代，学点编程吧"&gt;&lt;h2 id="ai-is-you当生产力工具反噬认知"&gt;AI is You：当生产力工具反噬认知&lt;/h2&gt;
 &lt;p&gt;直接拥抱 AI 难道就是跟上潮流？直到我看到了一位 AI 时代高中生的心路历程：&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;“DeepSeek 横空出世时，他一度非常迷恋。然而，过了一阵他发现，用 AI 辅助完成作业虽然速度上去了，自己的数学成绩竟然有所下降。”&lt;/p&gt;
@@ -392,7 +392,7 @@ $$[-0.012, +0.035, -0.005, +0.1^\circ, -1.2^\circ, +0.0^\circ, 1, 0]$$&lt;p&gt;�
 &lt;h2 id="ai-的发展不同于蒸汽机依托完备基建的瞬间席卷"&gt;AI 的发展不同于蒸汽机：依托完备基建的瞬间席卷&lt;/h2&gt;
 &lt;p&gt;李开复博士提出过一个非常深刻的洞见：&lt;strong&gt;今天的人工智能革命，在发展规律上绝不同于蒸汽机带来的第一次工业革命。&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;在 18 世纪，瓦特改良蒸汽机之后，这项技术并没有在一夜之间改变世界。恰恰相反，蒸汽机花了整整五六十年，才真正全面走入纺织厂与冶金车间。&lt;/p&gt;
-&lt;img src="https://BohnChen.github.io/images/zhiyuan_1/ai_vs_steam_revolution.png" alt="AI 革命与蒸汽机工业革命的发展逻辑对比"&gt;&lt;p&gt;为什么蒸汽机花了那么漫长的时间？
+&lt;img src="https://bohnmaker.github.io/images/zhiyuan_1/ai_vs_steam_revolution.png" alt="AI 革命与蒸汽机工业革命的发展逻辑对比"&gt;&lt;p&gt;为什么蒸汽机花了那么漫长的时间？
 因为&lt;strong&gt;它的物理前置条件完全没有准备好&lt;/strong&gt;：&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;蒸汽机需要海量的煤炭驱动，因此人类必须先去开凿运河、铺设铁轨；&lt;/li&gt;

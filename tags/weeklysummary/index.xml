@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>WeeklySummary on BohnMaker</title><link>https://BohnChen.github.io/tags/weeklysummary/</link><description>Recent content in WeeklySummary on BohnMaker</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Tue, 29 Sep 2026 10:00:00 +0800</lastBuildDate><atom:link href="https://BohnChen.github.io/tags/weeklysummary/index.xml" rel="self" type="application/rss+xml"/><item><title>告别单线程 Agent 玩具：Multica 操作系统级多智能体协同实战</title><link>https://BohnChen.github.io/posts/weeklysummary/multica-intro/</link><pubDate>Tue, 29 Sep 2026 10:00:00 +0800</pubDate><guid>https://BohnChen.github.io/posts/weeklysummary/multica-intro/</guid><description>&lt;img src="https://BohnChen.github.io/images/Multica/multica_cover.png" alt="Multica 架构概览"&gt;&lt;p&gt;在&lt;a href="https://BohnChen.github.io/posts/weeklysummary/specificationdrivendevelopment/"&gt;《规范驱动开发 (SDD)：在 AI Coding 浪潮中掌控确定性》&lt;/a&gt;里，我们探讨过 AI 时代软件工程的核心瓶颈：&lt;strong&gt;生产代码变得极其廉价之后，如何保证工程系统的确定性与架构不坍塌。&lt;/strong&gt;&lt;/p&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>WeeklySummary on BohnMaker</title><link>https://bohnmaker.github.io/tags/weeklysummary/</link><description>Recent content in WeeklySummary on BohnMaker</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Tue, 29 Sep 2026 10:00:00 +0800</lastBuildDate><atom:link href="https://bohnmaker.github.io/tags/weeklysummary/index.xml" rel="self" type="application/rss+xml"/><item><title>告别单线程 Agent 玩具：Multica 操作系统级多智能体协同实战</title><link>https://bohnmaker.github.io/posts/weeklysummary/multica-intro/</link><pubDate>Tue, 29 Sep 2026 10:00:00 +0800</pubDate><guid>https://bohnmaker.github.io/posts/weeklysummary/multica-intro/</guid><description>&lt;img src="https://bohnmaker.github.io/images/Multica/multica_cover.png" alt="Multica 架构概览"&gt;&lt;p&gt;在&lt;a href="https://bohnmaker.github.io/posts/weeklysummary/specificationdrivendevelopment/"&gt;《规范驱动开发 (SDD)：在 AI Coding 浪潮中掌控确定性》&lt;/a&gt;里，我们探讨过 AI 时代软件工程的核心瓶颈：&lt;strong&gt;生产代码变得极其廉价之后，如何保证工程系统的确定性与架构不坍塌。&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;如果把视线从单点代码生成拉远到整个开发工作流，另一个令人头疼的问题正在浮现：&lt;strong&gt;我们手头的 AI Agent，大多还停留在“单线程玩具”的阶段。&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;无论是 Claude Code、Cursor 还是终端里跑的各类 Coding Agent，现有的交互模式基本都是一个命令行窗口或一个聊天框。你给它一段长提示词，它开始埋头翻代码、改文件、跑测试。在这个过程中，终端被完全占满，你只能盯着屏幕干等。更麻烦的是：&lt;/p&gt;
 &lt;ul&gt;
@@ -28,7 +28,7 @@
 &lt;hr&gt;
 &lt;h2 id="二架构对比传统单-agent-聊天与-multica-看板流转"&gt;二、架构对比：传统单 Agent 聊天与 Multica 看板流转&lt;/h2&gt;
 &lt;p&gt;为什么单体 Chat 模式很难支撑严肃工程？我们可以通过一张架构对比清晰地看出区别：&lt;/p&gt;
-&lt;img src="https://BohnChen.github.io/images/Multica/arch_compare.png" alt="传统单 Agent 模式与 Multica 操作系统架构对比"&gt;&lt;table&gt;
+&lt;img src="https://bohnmaker.github.io/images/Multica/arch_compare.png" alt="传统单 Agent 模式与 Multica 操作系统架构对比"&gt;&lt;table&gt;
 	&lt;thead&gt;
 			&lt;tr&gt;
 					&lt;th style="text-align: left"&gt;维度&lt;/th&gt;
@@ -66,7 +66,7 @@
 &lt;/table&gt;
 &lt;hr&gt;
 &lt;h2 id="三现场实战用-multica-跑一条完整的交付流水线"&gt;三、现场实战：用 Multica 跑一条完整的交付流水线&lt;/h2&gt;
-&lt;p&gt;光讲概念没有意义。我们来看一个真实的实战案例——&lt;strong&gt;正是这篇博客文章的生产全过程。&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>规范驱动开发 (SDD)：在 AI Coding 浪潮中掌控确定性</title><link>https://BohnChen.github.io/posts/weeklysummary/specificationdrivendevelopment/</link><pubDate>Wed, 16 Sep 2026 10:00:00 +0800</pubDate><guid>https://BohnChen.github.io/posts/weeklysummary/specificationdrivendevelopment/</guid><description>&lt;img src="https://BohnChen.github.io/images/zhiyuan_2/sdd_cover.png" alt="规范驱动开发 (SDD)"&gt;&lt;p&gt;在上一篇文章&lt;a href="https://BohnChen.github.io/posts/weeklysummary/studysoftwareinagiera/"&gt;《在这个直奔 AGI 的时代，学点编程吧》&lt;/a&gt;中，我们聊到了当下 AI 辅助编码的一个核心痛点：&lt;/p&gt;
+&lt;p&gt;光讲概念没有意义。我们来看一个真实的实战案例——&lt;strong&gt;正是这篇博客文章的生产全过程。&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>规范驱动开发 (SDD)：在 AI Coding 浪潮中掌控确定性</title><link>https://bohnmaker.github.io/posts/weeklysummary/specificationdrivendevelopment/</link><pubDate>Wed, 16 Sep 2026 10:00:00 +0800</pubDate><guid>https://bohnmaker.github.io/posts/weeklysummary/specificationdrivendevelopment/</guid><description>&lt;img src="https://bohnmaker.github.io/images/zhiyuan_2/sdd_cover.png" alt="规范驱动开发 (SDD)"&gt;&lt;p&gt;在上一篇文章&lt;a href="https://bohnmaker.github.io/posts/weeklysummary/studysoftwareinagiera/"&gt;《在这个直奔 AGI 的时代，学点编程吧》&lt;/a&gt;中，我们聊到了当下 AI 辅助编码的一个核心痛点：&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;&lt;strong&gt;“一个工程能力差的人，搭配上 AI 后，产出屎山的效率可以达到先前的数倍。”&lt;/strong&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
@@ -76,7 +76,7 @@
 &lt;hr&gt;
 &lt;h2 id="驱动范式的演进从-tddbdd-到-sdd"&gt;驱动范式的演进：从 TDD、BDD 到 SDD&lt;/h2&gt;
 &lt;p&gt;要理解 SDD，我们先来看看软件工程史上三次关于“用什么驱动开发”的重要思考跃迁：&lt;/p&gt;
-&lt;img src="https://BohnChen.github.io/images/zhiyuan_2/tdd_bdd_sdd_evolution.png" alt="从 TDD、BDD 到 SDD 的演变"&gt;&lt;h3 id="1-tddtest-driven-development测试驱动开发"&gt;1. TDD（Test-Driven Development，测试驱动开发）&lt;/h3&gt;
+&lt;img src="https://bohnmaker.github.io/images/zhiyuan_2/tdd_bdd_sdd_evolution.png" alt="从 TDD、BDD 到 SDD 的演变"&gt;&lt;h3 id="1-tddtest-driven-development测试驱动开发"&gt;1. TDD（Test-Driven Development，测试驱动开发）&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;核心口号&lt;/strong&gt;：“红 → 绿 → 重构”。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;核心命题&lt;/strong&gt;：在写业务代码前，先写单测（红），再写极简代码让测试通过（绿），最后优化设计（重构）。它验证的是&lt;strong&gt;代码实现是否符合程序员的技术预期&lt;/strong&gt;。&lt;/li&gt;
@@ -106,7 +106,7 @@
 &lt;h2 id="为什么一定要做-sdd"&gt;为什么一定要做 SDD？&lt;/h2&gt;
 &lt;p&gt;在没有 AI 的年代，虽然也有人提倡规范与形式化，但难以落地，因为&lt;strong&gt;人工维护高精度规范并手动翻译成代码的成本过于高昂&lt;/strong&gt;。&lt;/p&gt;
 &lt;p&gt;但当大语言模型（如 Claude 3.7 / GPT-4o / DeepSeek 等）具备了强大的语义理解和代码生成能力后，整个等式发生了质的逆转：&lt;/p&gt;
-&lt;img src="https://BohnChen.github.io/images/zhiyuan_2/sdd_vs_traditional_dev.png" alt="传统手工开发 vs 规范驱动开发 (SDD)"&gt;&lt;ol&gt;
+&lt;img src="https://bohnmaker.github.io/images/zhiyuan_2/sdd_vs_traditional_dev.png" alt="传统手工开发 vs 规范驱动开发 (SDD)"&gt;&lt;ol&gt;
 &lt;li&gt;&lt;strong&gt;消除无边界幻觉与屎山膨胀&lt;/strong&gt;&lt;br&gt;
 直接用口头 Prompt 让 AI 编程，AI 往往倾向于打补丁（写一层层嵌套的 &lt;code&gt;if-else&lt;/code&gt;），最后陷入“改好 A 坏了 B”的无限修 Bug 循环。SDD 通过&lt;strong&gt;前置契约约束&lt;/strong&gt;，给 AI 戴上了紧箍咒。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;人类升维：从码农变为系统总规约师&lt;/strong&gt;&lt;br&gt;
@@ -116,7 +116,7 @@
 &lt;/ol&gt;
 &lt;hr&gt;
 &lt;h2 id="怎样落地-sdd标准工作流与案例"&gt;怎样落地 SDD？标准工作流与案例&lt;/h2&gt;
-&lt;p&gt;SDD 的核心铁律是：&lt;strong&gt;Define what and why before deciding how to build it（在思考怎么做之前，先严谨定义做什么和为什么做）。&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>在这个直奔 AGI 的时代，学点编程吧</title><link>https://BohnChen.github.io/posts/weeklysummary/studysoftwareinagiera/</link><pubDate>Tue, 15 Sep 2026 15:25:49 +0800</pubDate><guid>https://BohnChen.github.io/posts/weeklysummary/studysoftwareinagiera/</guid><description>&lt;img src="https://BohnChen.github.io/images/zhiyuan_1/agi_study_cover.png" alt="在这个直奔 AGI 的时代，学点编程吧"&gt;&lt;h2 id="ai-is-you当生产力工具反噬认知"&gt;AI is You：当生产力工具反噬认知&lt;/h2&gt;
+&lt;p&gt;SDD 的核心铁律是：&lt;strong&gt;Define what and why before deciding how to build it（在思考怎么做之前，先严谨定义做什么和为什么做）。&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>在这个直奔 AGI 的时代，学点编程吧</title><link>https://bohnmaker.github.io/posts/weeklysummary/studysoftwareinagiera/</link><pubDate>Tue, 15 Sep 2026 15:25:49 +0800</pubDate><guid>https://bohnmaker.github.io/posts/weeklysummary/studysoftwareinagiera/</guid><description>&lt;img src="https://bohnmaker.github.io/images/zhiyuan_1/agi_study_cover.png" alt="在这个直奔 AGI 的时代，学点编程吧"&gt;&lt;h2 id="ai-is-you当生产力工具反噬认知"&gt;AI is You：当生产力工具反噬认知&lt;/h2&gt;
 &lt;p&gt;直接拥抱 AI 难道就是跟上潮流？直到我看到了一位 AI 时代高中生的心路历程：&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;“DeepSeek 横空出世时，他一度非常迷恋。然而，过了一阵他发现，用 AI 辅助完成作业虽然速度上去了，自己的数学成绩竟然有所下降。”&lt;/p&gt;
@@ -151,7 +151,7 @@
 &lt;h2 id="ai-的发展不同于蒸汽机依托完备基建的瞬间席卷"&gt;AI 的发展不同于蒸汽机：依托完备基建的瞬间席卷&lt;/h2&gt;
 &lt;p&gt;李开复博士提出过一个非常深刻的洞见：&lt;strong&gt;今天的人工智能革命，在发展规律上绝不同于蒸汽机带来的第一次工业革命。&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;在 18 世纪，瓦特改良蒸汽机之后，这项技术并没有在一夜之间改变世界。恰恰相反，蒸汽机花了整整五六十年，才真正全面走入纺织厂与冶金车间。&lt;/p&gt;
-&lt;img src="https://BohnChen.github.io/images/zhiyuan_1/ai_vs_steam_revolution.png" alt="AI 革命与蒸汽机工业革命的发展逻辑对比"&gt;&lt;p&gt;为什么蒸汽机花了那么漫长的时间？
+&lt;img src="https://bohnmaker.github.io/images/zhiyuan_1/ai_vs_steam_revolution.png" alt="AI 革命与蒸汽机工业革命的发展逻辑对比"&gt;&lt;p&gt;为什么蒸汽机花了那么漫长的时间？
 因为&lt;strong&gt;它的物理前置条件完全没有准备好&lt;/strong&gt;：&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;蒸汽机需要海量的煤炭驱动，因此人类必须先去开凿运河、铺设铁轨；&lt;/li&gt;
@@ -165,7 +165,7 @@
 &lt;li&gt;&lt;strong&gt;传输与分发通道&lt;/strong&gt;：遍布全球的海底光纤、高速宽带与 5G 网络让软件分发的边际成本无限趋近于零；&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;触达终端&lt;/strong&gt;：全球已有超过 50 亿人手持智能手机或坐在一台现代计算机前。&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;从这个意义上说，AI 是一场**“零时差”的瞬时革命**。ChatGPT 达成 1 亿月活仅耗时 2 个月；DeepSeek 从发布到登顶多国移动端应用商店仅用了短短几天。大模型不需要等待新修铁路，它顺着现有的光纤和 API 接口，几秒钟内就能直接接入全世界所有的工作台。&lt;/p&gt;</description></item><item><title>头文件卫士在防什么？</title><link>https://BohnChen.github.io/posts/weeklysummary/headerdefender/</link><pubDate>Thu, 13 Aug 2026 19:53:40 +0800</pubDate><guid>https://BohnChen.github.io/posts/weeklysummary/headerdefender/</guid><description>&lt;h2 id="头文件卫士在防什么"&gt;头文件卫士在防什么?&lt;/h2&gt;
+&lt;p&gt;从这个意义上说，AI 是一场**“零时差”的瞬时革命**。ChatGPT 达成 1 亿月活仅耗时 2 个月；DeepSeek 从发布到登顶多国移动端应用商店仅用了短短几天。大模型不需要等待新修铁路，它顺着现有的光纤和 API 接口，几秒钟内就能直接接入全世界所有的工作台。&lt;/p&gt;</description></item><item><title>头文件卫士在防什么？</title><link>https://bohnmaker.github.io/posts/weeklysummary/headerdefender/</link><pubDate>Thu, 13 Aug 2026 19:53:40 +0800</pubDate><guid>https://bohnmaker.github.io/posts/weeklysummary/headerdefender/</guid><description>&lt;h2 id="头文件卫士在防什么"&gt;头文件卫士在防什么?&lt;/h2&gt;
 &lt;p&gt;前面我们讲到，全局变量（静态数据成员）的初始化要放在 &lt;code&gt;.cc&lt;/code&gt; 实现文件中，避免重定义。那问题来了：&lt;strong&gt;头文件卫士不是已经能防止重复包含了吗？为什么多个 &lt;code&gt;.cc&lt;/code&gt; 文件 include 同一个 &lt;code&gt;.h&lt;/code&gt; 还是会出问题？&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;要回答清楚，得先搞清楚三个概念：TU、ODR，以及 &lt;code&gt;inline&lt;/code&gt; / &lt;code&gt;extern&lt;/code&gt; 是如何分工的。&lt;/p&gt;
 &lt;h3 id="什么是-tu"&gt;什么是 TU&lt;/h3&gt;
@@ -238,7 +238,7 @@
 			&lt;/tr&gt;
 	&lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;真正和头文件有关的是&lt;strong&gt;链接期&lt;/strong&gt;：头文件里如果写了&lt;strong&gt;定义&lt;/strong&gt;（而非声明），每个 include 它的 &lt;code&gt;.o&lt;/code&gt; 里就各有一份定义，链接时冲突。&lt;/p&gt;</description></item><item><title>算法在做什么?</title><link>https://BohnChen.github.io/posts/weeklysummary/whatthealgorithmsdo/</link><pubDate>Wed, 05 Aug 2026 18:07:26 +0800</pubDate><guid>https://BohnChen.github.io/posts/weeklysummary/whatthealgorithmsdo/</guid><description>&lt;h1 id="算法在做什么"&gt;算法在做什么?&lt;/h1&gt;
+&lt;p&gt;真正和头文件有关的是&lt;strong&gt;链接期&lt;/strong&gt;：头文件里如果写了&lt;strong&gt;定义&lt;/strong&gt;（而非声明），每个 include 它的 &lt;code&gt;.o&lt;/code&gt; 里就各有一份定义，链接时冲突。&lt;/p&gt;</description></item><item><title>算法在做什么?</title><link>https://bohnmaker.github.io/posts/weeklysummary/whatthealgorithmsdo/</link><pubDate>Wed, 05 Aug 2026 18:07:26 +0800</pubDate><guid>https://bohnmaker.github.io/posts/weeklysummary/whatthealgorithmsdo/</guid><description>&lt;h1 id="算法在做什么"&gt;算法在做什么?&lt;/h1&gt;
 &lt;p&gt;总而言之，算法只做一件事情，那就是可以&lt;strong&gt;让我们更省资源的更快达成目的&lt;/strong&gt;。&lt;/p&gt;
 &lt;p&gt;同样一段斐波那契额数列的求解，同样的n为50的规模，一种求解斐波那契数列的算法可以耗时&lt;code&gt;110306 ms&lt;/code&gt;，另一种可以耗时&lt;code&gt;0 ms&lt;/code&gt;完成，这就是算法的魅力。&lt;/p&gt;
 &lt;p&gt;这个差别是巨大的。&lt;/p&gt;
