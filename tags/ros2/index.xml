@@ -1,1 +1,161 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>ROS2 on Bohn's Blog</title><link>https://BohnChen.github.io/tags/ros2/</link><description>Recent content in ROS2 on Bohn's Blog</description><generator>Hugo -- gohugo.io</generator><language>zh-cn</language><copyright>© 2026 Bohn</copyright><lastBuildDate>Tue, 25 Aug 2026 15:11:03 +0800</lastBuildDate><atom:link href="https://BohnChen.github.io/tags/ros2/index.xml" rel="self" type="application/rss+xml"/><item><title>rclcpp / rcl / rmw / DDS 这四层分别是什么</title><link>https://BohnChen.github.io/posts/studyrecord/ros2/1_rclcpp-rcl-rmw-dds%E8%BF%99%E5%9B%9B%E5%B1%82%E5%88%86%E5%88%AB%E6%98%AF%E4%BB%80%E4%B9%88/</link><pubDate>Tue, 25 Aug 2026 15:11:03 +0800</pubDate><guid>https://BohnChen.github.io/posts/studyrecord/ros2/1_rclcpp-rcl-rmw-dds%E8%BF%99%E5%9B%9B%E5%B1%82%E5%88%86%E5%88%AB%E6%98%AF%E4%BB%80%E4%B9%88/</guid><description/></item></channel></rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>ROS2 on Bohn's Blog</title><link>https://BohnChen.github.io/tags/ros2/</link><description>Recent content in ROS2 on Bohn's Blog</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Wed, 26 Aug 2026 13:31:48 +0800</lastBuildDate><atom:link href="https://BohnChen.github.io/tags/ros2/index.xml" rel="self" type="application/rss+xml"/><item><title>ROS2 面试题集</title><link>https://BohnChen.github.io/posts/studyrecord/ros2/0_ros2%E9%9D%A2%E8%AF%95%E9%A2%98%E9%9B%86/</link><pubDate>Wed, 26 Aug 2026 13:31:48 +0800</pubDate><guid>https://BohnChen.github.io/posts/studyrecord/ros2/0_ros2%E9%9D%A2%E8%AF%95%E9%A2%98%E9%9B%86/</guid><description>&lt;blockquote&gt;
+&lt;p&gt;面向：机器人软件 / 嵌入式（ROS2）方向实习面试
+配套项目：灵犀 X2 巡检机器人、Dummy 六轴机械臂（ros2_control 插件）
+使用方法：先自己答，再看答案；最后遮住答案复述。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;hr&gt;
+&lt;h2 id="一ros2-基础"&gt;一、ROS2 基础&lt;/h2&gt;
+&lt;h3 id="q1-ros2-相比-ros1-最大的架构变化是什么"&gt;Q1. ROS2 相比 ROS1 最大的架构变化是什么？&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;答案：&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;ROS1 有一个 &lt;strong&gt;Master 节点&lt;/strong&gt;（&lt;code&gt;roscore&lt;/code&gt;），所有节点启动时必须先找 Master 注册，节点之间通过 Master 完成发现和通信握手。&lt;strong&gt;Master 挂了，整个系统瘫痪&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;ROS2 &lt;strong&gt;去掉了 Master 节点&lt;/strong&gt;，采用&lt;strong&gt;分布式架构&lt;/strong&gt;：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;每个节点启动时通过 DDS 的 &lt;strong&gt;Discovery 机制&lt;/strong&gt;（默认 UDP 组播）在网络上互相发现&lt;/li&gt;
+&lt;li&gt;节点之间的通信由底层 DDS 中间件直接完成，不经过任何中心节点&lt;/li&gt;
+&lt;li&gt;任意节点挂掉不影响其他节点&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;面试延伸：&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;为什么 ROS1 要 Master？——中心化便于管理，但单点故障 + 不适用多机部署&lt;/li&gt;
+&lt;li&gt;ROS2 为什么能去掉？——因为选了 DDS 这种本就支持分布式自动发现的中间件&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;对应项目：&lt;/strong&gt; 你的灵犀 X2 和机械臂项目都是 ROS2，可说「我平时就是 &lt;code&gt;ros2 run&lt;/code&gt; 直接起节点，不需要 roscore」。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h3 id="q2-rclcpp--rcl--rmw--dds-四层分别是什么"&gt;Q2. rclcpp / rcl / rmw / DDS 四层分别是什么？&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;答案：&lt;/strong&gt;&lt;/p&gt;
+&lt;table&gt;
+	&lt;thead&gt;
+			&lt;tr&gt;
+					&lt;th&gt;层&lt;/th&gt;
+					&lt;th&gt;全称&lt;/th&gt;
+					&lt;th&gt;作用&lt;/th&gt;
+			&lt;/tr&gt;
+	&lt;/thead&gt;
+	&lt;tbody&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;strong&gt;rclcpp&lt;/strong&gt;&lt;/td&gt;
+					&lt;td&gt;ROS Client Library for C++&lt;/td&gt;
+					&lt;td&gt;给 C++ 开发者用的高级 API（&lt;code&gt;Node&lt;/code&gt;、&lt;code&gt;Publisher&lt;/code&gt;、&lt;code&gt;Subscriber&lt;/code&gt;）&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;strong&gt;rcl&lt;/strong&gt;&lt;/td&gt;
+					&lt;td&gt;ROS Client Library（C 层）&lt;/td&gt;
+					&lt;td&gt;统一的抽象层，供 rclcpp/rclpy 等语言绑定调用&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;strong&gt;rmw&lt;/strong&gt;&lt;/td&gt;
+					&lt;td&gt;ROS Middleware Interface&lt;/td&gt;
+					&lt;td&gt;ROS 到 DDS 的中间层抽象接口，屏蔽不同 DDS 实现的差异&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;strong&gt;DDS&lt;/strong&gt;&lt;/td&gt;
+					&lt;td&gt;Data Distribution Service&lt;/td&gt;
+					&lt;td&gt;真正的底层通信中间件（Fast DDS / Cyclone DDS 等）&lt;/td&gt;
+			&lt;/tr&gt;
+	&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;strong&gt;调用链：&lt;/strong&gt;&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;rclcpp (你的 C++ 代码)
+ ↓
+rcl (通用 ROS API)
+ ↓
+rmw (中间件抽象层)
+ ↓
+DDS (Fast DDS / Cyclone DDS / RTI Connext)
+ ↓
+UDP/TCP 网络栈
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;&lt;strong&gt;面试延伸：&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>rclcpp / rcl / rmw / DDS 这四层分别是什么</title><link>https://BohnChen.github.io/posts/studyrecord/ros2/1_rclcpp-rcl-rmw-dds%E8%BF%99%E5%9B%9B%E5%B1%82%E5%88%86%E5%88%AB%E6%98%AF%E4%BB%80%E4%B9%88/</link><pubDate>Tue, 25 Aug 2026 15:11:03 +0800</pubDate><guid>https://BohnChen.github.io/posts/studyrecord/ros2/1_rclcpp-rcl-rmw-dds%E8%BF%99%E5%9B%9B%E5%B1%82%E5%88%86%E5%88%AB%E6%98%AF%E4%BB%80%E4%B9%88/</guid><description>&lt;blockquote&gt;
+&lt;p&gt;配套演示代码：&lt;code&gt;~/02_Personal/06_JobMaterial/ROS2_layers_demo&lt;/code&gt;（4 个文件逐层降级演示同一个功能）&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="0-前置ros2-基础概念怎么区分何时用哪个"&gt;0. 前置：ROS2 基础概念怎么区分（何时用哪个）&lt;/h2&gt;
+&lt;table&gt;
+	&lt;thead&gt;
+			&lt;tr&gt;
+					&lt;th&gt;概念&lt;/th&gt;
+					&lt;th&gt;通信特征&lt;/th&gt;
+					&lt;th&gt;适合的场景&lt;/th&gt;
+					&lt;th&gt;典型例子&lt;/th&gt;
+			&lt;/tr&gt;
+	&lt;/thead&gt;
+	&lt;tbody&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;strong&gt;Node 节点&lt;/strong&gt;&lt;/td&gt;
+					&lt;td&gt;无通信，是&amp;quot;人&amp;quot;本身&lt;/td&gt;
+					&lt;td&gt;一个计算单元，拥有话题/服务/动作/参数&lt;/td&gt;
+					&lt;td&gt;导航节点、相机节点&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;strong&gt;Topic 话题&lt;/strong&gt;&lt;/td&gt;
+					&lt;td&gt;单向、持续流、一对多广播、&lt;strong&gt;发布者不等回应&lt;/strong&gt;&lt;/td&gt;
+					&lt;td&gt;传感器流、状态上报，只管发不管收没收到&lt;/td&gt;
+					&lt;td&gt;&lt;code&gt;/image_raw&lt;/code&gt;、&lt;code&gt;/odom&lt;/code&gt;、&lt;code&gt;/clock&lt;/code&gt;、TF&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;strong&gt;Service 服务&lt;/strong&gt;&lt;/td&gt;
+					&lt;td&gt;短请求-应答、一次性、&lt;strong&gt;同步等结果&lt;/strong&gt;&lt;/td&gt;
+					&lt;td&gt;查询、触发一次性操作，需要立刻拿到返回值&lt;/td&gt;
+					&lt;td&gt;调参、请求 &lt;code&gt;get_plan&lt;/code&gt;、设置状态&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;strong&gt;Action 动作&lt;/strong&gt;&lt;/td&gt;
+					&lt;td&gt;长任务、&lt;strong&gt;可中途取消、带反馈 + 最终结果&lt;/strong&gt;&lt;/td&gt;
+					&lt;td&gt;耗时任务，边做边报进度，能取消&lt;/td&gt;
+					&lt;td&gt;导航到目标点、机械臂运动、相机标定&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;strong&gt;Parameter 参数&lt;/strong&gt;&lt;/td&gt;
+					&lt;td&gt;键值对配置&lt;/td&gt;
+					&lt;td&gt;节点启动配置、运行时调参&lt;/td&gt;
+					&lt;td&gt;速度上限、话题频率&lt;/td&gt;
+			&lt;/tr&gt;
+	&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;strong&gt;选型口诀&lt;/strong&gt;：持续单向流 → &lt;strong&gt;Topic&lt;/strong&gt;；问一句答一句、立刻返回 → &lt;strong&gt;Service&lt;/strong&gt;；干一件很久的活、要进度能取消 → &lt;strong&gt;Action&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;关键区分点：&lt;strong&gt;Service 是&amp;quot;同步短事务&amp;quot;，Action 是&amp;quot;异步长事务&amp;quot;&lt;/strong&gt;。两者底层都是 Topic 拼出来的（见 §5），但语义完全不同——这就是 ROS 层加在 DDS 之上的&amp;quot;约定&amp;quot;。&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id="1-四层总览与调用链"&gt;1. 四层总览与调用链&lt;/h2&gt;
+&lt;p&gt;ROS2 分层设计，发布一条消息会沿这条链一路沉到底：&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;rclcpp (C++ 客户端库) ← 你平时写的代码在这一层
+ │ rclcpp::create_publisher
+ ▼
+rcl (C 接口层) ← 无面向对象，一堆 rcl_* 函数
+ │ rcl_publisher_init
+ ▼
+rmw (中间件抽象层) ← 纯接口，只定义函数签名
+ │ rmw_publish
+ ▼
+DDS (通信中间件) ← 真正干活的，组网/发现/传输
+&lt;/code&gt;&lt;/pre&gt;&lt;table&gt;
+	&lt;thead&gt;
+			&lt;tr&gt;
+					&lt;th&gt;层&lt;/th&gt;
+					&lt;th&gt;本质&lt;/th&gt;
+					&lt;th&gt;一句话职责&lt;/th&gt;
+			&lt;/tr&gt;
+	&lt;/thead&gt;
+	&lt;tbody&gt;
+			&lt;tr&gt;
+					&lt;td&gt;rclcpp&lt;/td&gt;
+					&lt;td&gt;C++ 客户端库（厚封装）&lt;/td&gt;
+					&lt;td&gt;面向对象 API：Node / Publisher / Executor / Timer&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;rcl&lt;/td&gt;
+					&lt;td&gt;C 客户端库&lt;/td&gt;
+					&lt;td&gt;把 DDS 能力翻译成&amp;quot;ROS 语义&amp;quot;，一次实现 C++/Python 共享&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;rmw&lt;/td&gt;
+					&lt;td&gt;中间件抽象接口&lt;/td&gt;
+					&lt;td&gt;屏蔽不同 DDS 差异，换中间件不用改代码&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;DDS&lt;/td&gt;
+					&lt;td&gt;底层通信中间件&lt;/td&gt;
+					&lt;td&gt;真正的网络传输、发现、QoS 执行者&lt;/td&gt;
+			&lt;/tr&gt;
+	&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;hr&gt;
+&lt;h2 id="2-第-1-层rclcpp--你平时写的就是它"&gt;2. 第 1 层：rclcpp —— 你平时写的就是它&lt;/h2&gt;
+&lt;p&gt;面向对象封装，资源管理全自动（RAII）。&lt;code&gt;src/01_rclcpp_talker.cpp&lt;/code&gt; 关键片段：&lt;/p&gt;</description></item></channel></rss>
