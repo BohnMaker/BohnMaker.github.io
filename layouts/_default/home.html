@@ -6,7 +6,7 @@
 {{- with index $posts.ByDate.Reverse 0 -}}{{- $latest = .Date.Format "2006-01-02" -}}{{- end -}}
 <section class="hero">
   <div class="hero-inner">
-    {{- with resources.Get "img/author.jpg" }}
+    {{- with resources.Get "img/author.png" }}
     <img class="hero-avatar" src="{{ .RelPermalink }}" width="76" height="76" alt="{{ site.Params.author.name | default "BohnMaker" }}">
     {{- end }}
     <h1 class="hero-name">{{ site.Params.author.name | default site.Title }}</h1>
