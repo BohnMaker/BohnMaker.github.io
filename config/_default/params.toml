@@ -1,63 +1,7 @@
-colorScheme = "ocean"
-defaultAppearance = "dark"
-autoSwitchAppearance = true
+tagline = "记录学习过程，分享技术笔记"
+description = "Bohn 的个人技术博客：记录 C/C++、ROS2、算法、论文阅读与 AI 的学习笔记。"
+recentCount = 8
 
-enableSearch = true
-enableCodeCopy = true
-
-mainSections = ["posts"]
-
-disableImageOptimization = false
-disableTextInHeader = false
-
-fingerprintAlgorithm = "sha512"
-
-[header]
-  layout = "fixed"
-
-[footer]
-  showMenu = true
-  showCopyright = true
-  showThemeAttribution = true
-  showAppearanceSwitcher = true
-  showScrollToTop = true
-
-[homepage]
-  layout = "profile"
-  showRecent = true
-  showRecentItems = 5
-  showMoreLink = true
-  showMoreLinkDest = "/posts/"
-
-[article]
-  showDate = true
-  showDateUpdated = false
-  showAuthor = true
-  showBreadcrumbs = true
-  showDraftLabel = true
-  showHeadingAnchors = true
-  showPagination = true
-  showReadingTime = true
-  showTableOfContents = true
-  showTaxonomies = true
-  showCategories = true
-  showTags = true
-  showWordCount = false
-  showZenMode = false
-
-[list]
-  showBreadcrumbs = true
-  showSummary = false
-  showTableOfContents = false
-  groupByYear = true
-  showCards = false
-  orderByWeight = false
-
-[taxonomy]
-  showTermCount = true
-  showBreadcrumbs = true
-
-[term]
-  showBreadcrumbs = true
-  showTableOfContents = false
-  groupByYear = false
+[author]
+  name = "Bohn"
+  github = "https://github.com/BohnChen"

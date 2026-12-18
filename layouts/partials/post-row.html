@@ -1,0 +1,14 @@
+<article class="post-row">
+  <time class="post-row-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+  <div class="post-row-main">
+    <h3 class="post-row-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    <div class="post-row-meta">
+      {{- range $i, $c := .GetTerms "categories" }}
+        {{- if $i }}<span class="meta-sep" aria-hidden="true">·</span>{{ end -}}
+        <a class="meta-cat" href="{{ $c.RelPermalink }}">{{ $c.LinkTitle }}</a>
+      {{- end }}
+      {{- if .GetTerms "categories" }}<span class="meta-sep" aria-hidden="true">·</span>{{ end -}}
+      <span>{{ partial "reading-time.html" . }}</span>
+    </div>
+  </div>
+</article>

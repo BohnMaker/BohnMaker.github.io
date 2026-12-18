@@ -1,0 +1,25 @@
+{{ define "main" }}
+<header class="page-head">
+  <h1>{{ .Title }}</h1>
+  <p class="page-sub">共 {{ len .Pages }} 篇 · 按时间倒序</p>
+</header>
+
+<nav class="cat-chips" aria-label="按分类浏览">
+  {{- range site.Taxonomies.categories.ByCount }}
+  <a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}<span class="chip-count">{{ .Count }}</span></a>
+  {{- end }}
+</nav>
+
+<div class="post-archive">
+  {{- range (.Pages.ByDate.Reverse).GroupByDate "2006" }}
+  <section class="year-group" aria-label="{{ .Key }} 年">
+    <h2 class="year-label">{{ .Key }}</h2>
+    <div class="post-list">
+      {{- range .Pages }}
+        {{ partial "post-row.html" . }}
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+</div>
+{{ end }}

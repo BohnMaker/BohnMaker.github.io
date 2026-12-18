@@ -1,0 +1,14 @@
+{{- $pages := where site.RegularPages "Section" "posts" -}}
+[
+{{- range $i, $p := $pages.ByDate.Reverse -}}
+{{- if $i }},{{ end -}}
+{
+  "title": {{ $p.Title | jsonify }},
+  "url": {{ $p.RelPermalink | jsonify }},
+  "date": {{ $p.Date.Format "2006-01-02" | jsonify }},
+  "categories": {{ $p.Params.categories | default (slice) | jsonify }},
+  "tags": {{ $p.Params.tags | default (slice) | jsonify }},
+  "content": {{ $p.Plain | htmlUnescape | replaceRE `\s+` " " | jsonify }}
+}
+{{- end -}}
+]

@@ -1,16 +1,12 @@
 baseURL = "https://BohnChen.github.io/"
 defaultContentLanguage = "zh-cn"
-theme = "blowfish"
 
 enableRobotsTXT = true
-summaryLength = 0
+summaryLength = 120
 enableEmoji = true
 
 buildDrafts = false
 buildFuture = false
-
-[pagination]
-  pagerSize = 10
 
 [imaging]
   anchor = 'Center'
@@ -26,19 +22,3 @@ buildFuture = false
 
 [outputs]
   home = ["HTML", "RSS", "JSON"]
-
-[related]
-  threshold = 0
-  toLower = false
-
-    [[related.indices]]
-        name = "tags"
-        weight = 100
-
-    [[related.indices]]
-        name = "categories"
-        weight = 100
-
-    [[related.indices]]
-        name = "date"
-        weight = 10

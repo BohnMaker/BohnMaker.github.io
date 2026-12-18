@@ -1,0 +1,6 @@
+{{- $text := .Plain | default "" -}}
+{{- $han := len (findRE `\p{Han}` $text) -}}
+{{- $words := len (findRE `[A-Za-z0-9_]+` $text) -}}
+{{- $mins := math.Ceil (add (div (float $han) 300.0) (div (float $words) 220.0)) -}}
+{{- if lt $mins 1.0 -}}{{- $mins = 1.0 -}}{{- end -}}
+约 {{ int $mins }} 分钟

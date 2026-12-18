@@ -1,0 +1,32 @@
+{{ define "main" }}
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+<div class="search-wrap" data-index-url="{{ "index.json" | relURL }}" data-total="{{ len $posts }}">
+  <header class="page-head">
+    <h1>搜索</h1>
+    <p class="page-sub">在 {{ len $posts }} 篇文章的标题、分类、标签和正文中查找</p>
+  </header>
+
+  <form class="search-form" role="search" onsubmit="return false">
+    <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+    <input id="search-input" type="search" placeholder="输入关键词，例如：移动语义、RAII、RT-2、DDS" autocomplete="off" spellcheck="false" aria-label="搜索文章" autofocus>
+  </form>
+
+  <div class="search-suggest" id="search-suggest">
+    <span class="search-suggest-label">试试</span>
+    <button type="button" data-q="RAII">RAII</button>
+    <button type="button" data-q="移动语义">移动语义</button>
+    <button type="button" data-q="多态">多态</button>
+    <button type="button" data-q="RT-2">RT-2</button>
+    <button type="button" data-q="ROS2">ROS2</button>
+    <button type="button" data-q="DDS">DDS</button>
+    <button type="button" data-q="token">token</button>
+  </div>
+
+  <p class="search-status" id="search-status" aria-live="polite">正在加载文章索引…</p>
+  <div class="post-list search-results" id="search-results"></div>
+  <div class="search-empty" id="search-empty" hidden>
+    <p>没有找到相关文章。</p>
+    <p class="search-empty-hint">换一个关键词，或者试试更短的词。</p>
+  </div>
+</div>
+{{ end }}

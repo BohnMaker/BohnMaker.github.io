@@ -1,0 +1,71 @@
+{{ define "main" }}
+{{- $hasToc := in .TableOfContents "<ul" -}}
+<article class="post">
+  <header class="post-header">
+    <div class="post-header-cats">
+      {{- range .GetTerms "categories" }}
+      <a class="meta-pill" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+      {{- end }}
+    </div>
+    <h1 class="post-title">{{ .Title }}</h1>
+    <div class="post-meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006 年 1 月 2 日" }}</time>
+      <span class="meta-sep" aria-hidden="true">·</span>
+      <span>{{ partial "reading-time.html" . }}</span>
+      {{- with .GetTerms "tags" }}
+      <span class="meta-sep" aria-hidden="true">·</span>
+      <span class="post-meta-tags">{{ range $i, $t := . }}{{ if $i }}、{{ end }}<a href="{{ $t.RelPermalink }}">{{ $t.LinkTitle }}</a>{{ end }}</span>
+      {{- end }}
+    </div>
+  </header>
+
+  <div class="post-layout{{ if not $hasToc }} no-toc{{ end }}">
+    <div class="post-body">
+      {{- if $hasToc }}
+      <details class="toc-mobile">
+        <summary>本文目录</summary>
+        {{ .TableOfContents }}
+      </details>
+      {{- end }}
+      <div class="prose" id="post-content">
+        {{ .Content }}
+      </div>
+
+      <footer class="post-footer">
+        {{- with .GetTerms "tags" }}
+        <div class="post-end-tags">
+          <span class="post-end-label">标签</span>
+          {{- range . }}
+          <a class="tag-pill" href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>
+          {{- end }}
+        </div>
+        {{- end }}
+        <nav class="post-nav" aria-label="相邻文章">
+          {{- with .NextInSection }}
+          <a class="post-nav-item prev" href="{{ .RelPermalink }}">
+            <span class="post-nav-label">← 上一篇</span>
+            <span class="post-nav-title">{{ .Title }}</span>
+          </a>
+          {{- else }}<span class="post-nav-item is-empty" aria-hidden="true"></span>{{- end }}
+          {{- with .PrevInSection }}
+          <a class="post-nav-item next" href="{{ .RelPermalink }}">
+            <span class="post-nav-label">下一篇 →</span>
+            <span class="post-nav-title">{{ .Title }}</span>
+          </a>
+          {{- else }}<span class="post-nav-item is-empty" aria-hidden="true"></span>{{- end }}
+        </nav>
+        <p class="post-top-link"><a href="#top">↑ 回到顶部</a></p>
+      </footer>
+    </div>
+
+    {{- if $hasToc }}
+    <aside class="post-toc" aria-label="文章目录">
+      <div class="toc-sticky">
+        <p class="toc-title">目录</p>
+        {{ .TableOfContents }}
+      </div>
+    </aside>
+    {{- end }}
+  </div>
+</article>
+{{ end }}

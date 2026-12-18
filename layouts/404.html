@@ -1,0 +1,12 @@
+{{ define "main" }}
+<div class="notfound">
+  <p class="notfound-code">404</p>
+  <h1>这个页面不存在</h1>
+  <p class="notfound-text">链接可能已经失效，或者文章地址发生了变化。</p>
+  <p class="notfound-links">
+    <a href="{{ "/" | relURL }}">返回首页</a>
+    <span class="sep" aria-hidden="true">·</span>
+    <a href="{{ "posts/" | relURL }}">浏览全部文章</a>
+  </p>
+</div>
+{{ end }}

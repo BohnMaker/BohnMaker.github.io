@@ -1,0 +1,17 @@
+{{ define "main" }}
+{{- $isCat := eq .Data.Plural "categories" -}}
+<header class="page-head">
+  <p class="page-eyebrow"><a href="{{ printf "%s/" .Data.Plural | relURL }}">{{ if $isCat }}分类{{ else }}标签{{ end }}</a></p>
+  <h1>{{ if $isCat }}{{ .Title }}{{ else }}#{{ .Title }}{{ end }}</h1>
+  <p class="page-sub">共 {{ len .Pages }} 篇文章 · 按时间倒序</p>
+</header>
+
+<div class="term-list">
+  <div class="post-list">
+    {{- range .Pages.ByDate.Reverse }}
+      {{ partial "post-row.html" . }}
+    {{- end }}
+  </div>
+  <p class="more-link"><a href="{{ printf "%s/" .Data.Plural | relURL }}">← 返回全部{{ if $isCat }}分类{{ else }}标签{{ end }}</a></p>
+</div>
+{{ end }}

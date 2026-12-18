@@ -1,0 +1,5 @@
+{{- $text := .Inner -}}
+{{- if .IsNamedParams -}}
+  {{- $text = .Get "linkTitle" | default .Inner -}}
+{{- end -}}
+<span class="badge">{{ $text }}</span>

@@ -1,0 +1,31 @@
+{{ define "main" }}
+{{- $isCat := eq .Data.Plural "categories" -}}
+<header class="page-head">
+  <h1>{{ if $isCat }}分类{{ else }}标签{{ end }}</h1>
+  <p class="page-sub">{{ if $isCat }}共 {{ len .Data.Terms }} 个分类 · {{ len (where site.RegularPages "Section" "posts") }} 篇文章{{ else }}共 {{ len .Data.Terms }} 个标签{{ end }}</p>
+</header>
+
+{{- if $isCat }}
+<div class="taxonomy-wrap">
+  {{- range .Data.Terms.ByCount }}
+  <section class="tax-block" aria-labelledby="cat-{{ .Page.Data.Term | urlize }}">
+    <div class="tax-block-head">
+      <h2 class="tax-name" id="cat-{{ .Page.Data.Term | urlize }}"><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a></h2>
+      <span class="tax-count">{{ .Count }} 篇</span>
+    </div>
+    <div class="post-list post-list-compact">
+      {{- range .Pages.ByDate.Reverse }}
+        {{ partial "post-row-compact.html" . }}
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+</div>
+{{- else }}
+<div class="tag-cloud">
+  {{- range .Data.Terms.ByCount }}
+  <a class="tag-cloud-item" href="{{ .Page.RelPermalink }}">#{{ .Page.LinkTitle }}<span class="tag-cloud-count">{{ .Count }}</span></a>
+  {{- end }}
+</div>
+{{- end }}
+{{ end }}

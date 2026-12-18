@@ -1,14 +1,23 @@
 [[main]]
+  identifier = "posts"
   name = "文章"
   pageRef = "posts"
   weight = 10
 
 [[main]]
+  identifier = "categories"
   name = "分类"
   pageRef = "categories"
   weight = 20
 
 [[main]]
+  identifier = "tags"
   name = "标签"
   pageRef = "tags"
   weight = 30
+
+[[main]]
+  identifier = "search"
+  name = "搜索"
+  pageRef = "search"
+  weight = 40

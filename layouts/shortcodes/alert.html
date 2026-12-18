@@ -1,0 +1,16 @@
+{{- $icon := "triangle-exclamation" -}}
+{{- $cardColor := "" -}}
+{{- $iconColor := "" -}}
+{{- $textColor := "" -}}
+{{- if .IsNamedParams -}}
+  {{- $icon = .Get "icon" | default "triangle-exclamation" -}}
+  {{- $cardColor = .Get "cardColor" -}}
+  {{- $iconColor = .Get "iconColor" -}}
+  {{- $textColor = .Get "textColor" -}}
+{{- else -}}
+  {{- $icon = .Get 0 | default "triangle-exclamation" -}}
+{{- end -}}
+<div class="alert"{{ with $cardColor }} style="background-color: {{ . }}; border-color: {{ . }};{{ with $textColor }} color: {{ . }};{{ end }}"{{ end }}>
+  <span class="alert-icon"{{ with $iconColor }} style="color: {{ . }}"{{ else }}{{ with $cardColor }} style="color: {{ $textColor | default "#fff" }}"{{ end }}{{ end }}>{{ partial "icon.html" $icon }}</span>
+  <div class="alert-body"{{ with $textColor }} style="color: {{ . }}"{{ end }}>{{ .Inner | markdownify }}</div>
+</div>

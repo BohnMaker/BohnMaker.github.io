@@ -8,12 +8,3 @@ title = "Bohn's Blog"
   isoCode = "zh-CN"
   rtl = false
   dateFormat = "2006-01-02"
-
-[params.author]
-  name = "Bohn"
-  image = "img/author.jpg"
-  headline = ""
-  bio = "记录学习过程，分享技术笔记"
-  links = [
-    { github = "https://github.com/BohnChen" },
-  ]

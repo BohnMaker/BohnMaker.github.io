@@ -1,0 +1,43 @@
+{{- $mainJS := resources.Get "js/main.js" | minify | fingerprint -}}
+<script src="{{ $mainJS.RelPermalink }}" defer></script>
+{{- $math := or .Params.math (and .IsPage (.HasShortcode "katex")) -}}
+{{- if $math }}
+<script src="{{ "lib/katex/katex.min.js" | relURL }}" defer></script>
+<script src="{{ "lib/katex/auto-render.min.js" | relURL }}" defer></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (typeof renderMathInElement !== "function") return;
+  renderMathInElement(document.body, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "\\[", right: "\\]", display: true },
+      { left: "\\(", right: "\\)", display: false },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+});
+</script>
+{{- end }}
+{{- if .HasShortcode "mermaid" }}
+<script src="{{ "lib/mermaid/mermaid.min.js" | relURL }}"></script>
+<script>
+(function () {
+  function run() {
+    if (!window.mermaid) return;
+    window.mermaid.initialize({
+      startOnLoad: false,
+      theme: "neutral",
+      securityLevel: "loose",
+      fontFamily: "Lato, PingFang SC, Microsoft YaHei, sans-serif"
+    });
+    window.mermaid.run({ querySelector: ".mermaid" });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", run);
+  } else {
+    run();
+  }
+})();
+</script>
+{{- end }}
