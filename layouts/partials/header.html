@@ -1,6 +1,6 @@
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand" href="{{ "/" | relURL }}" aria-label="Bohn 首页">Bohn<span class="brand-dot">.</span></a>
+    <a class="brand" href="{{ "/" | relURL }}" aria-label="{{ site.Title }} 首页">{{ site.Title }}</a>
     <nav class="site-nav" aria-label="主导航">
       {{- $currentSection := "" -}}
       {{- if eq .Section "posts" -}}{{- $currentSection = "posts" -}}{{- end -}}

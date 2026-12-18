@@ -1,7 +1,7 @@
 locale = "zh-cn"
 label = "中文"
 weight = 1
-title = "Bohn's Blog"
+title = "BohnMaker"
 
 [params]
   displayName = "CN"

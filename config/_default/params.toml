@@ -1,7 +1,7 @@
 tagline = "记录学习过程，分享技术笔记"
-description = "Bohn 的个人技术博客：记录 C/C++、ROS2、算法、论文阅读与 AI 的学习笔记。"
+description = "BohnMaker 的个人技术博客：记录 C/C++、ROS2、算法、论文阅读与 AI 的学习笔记。"
 recentCount = 8
 
 [author]
-  name = "Bohn"
+  name = "BohnMaker"
   github = "https://github.com/BohnChen"

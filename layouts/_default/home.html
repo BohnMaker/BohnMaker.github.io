@@ -7,9 +7,9 @@
 <section class="hero">
   <div class="hero-inner">
     {{- with resources.Get "img/author.jpg" }}
-    <img class="hero-avatar" src="{{ .RelPermalink }}" width="76" height="76" alt="Bohn">
+    <img class="hero-avatar" src="{{ .RelPermalink }}" width="76" height="76" alt="{{ site.Params.author.name | default "BohnMaker" }}">
     {{- end }}
-    <h1 class="hero-name">{{ site.Params.author.name | default "Bohn" }}</h1>
+    <h1 class="hero-name">{{ site.Params.author.name | default site.Title }}</h1>
     <div class="hero-bio">{{ .Content }}</div>
     <div class="hero-links">
       {{- with site.Params.author.github }}
